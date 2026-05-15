@@ -1,0 +1,184 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    +bannerHero("Giới thiệu","Chúng tôi cung cấp các giải pháp vận tải uy tín và hiệu quả, đáp ứng trọn vẹn mọi nhu cầu vận chuyển của khách hàng.","bn-2.jpg")
+
+    section.sec-serhot
+        .serhot
+            .container 
+                .serhot-wrap 
+                    +headGroup("Các Dịch vụ nổi bật tại <br> Bích China Logistic","head-center mb-48")
+                        p.desc Chúng tôi cung cấp giải pháp trọn gói từ khâu tìm kiếm
+                            br
+                            |  nguồn hàng đến khi hàng tới tay bạn:
+                .serhot-slider 
+                    .swiper 
+                        .swiper-wrapper 
+                            each arr in Array(5)
+                                .swiper-slide 
+                                    .serhot-item 
+                                        .serhot-img 
+                                            a.inner(href="")  
+                                                +img("serhot-1.jpg")
+                                        .serhot-desc
+                                            h3.tt
+                                                a.link Đặt hàng TMĐT Trung Quốc
+                                            p.text Chúng tôi cung cấp giải pháp trọn gói từ khâu tìm kiếm nguồn hàng đến khi hàng tới tay bạn:
+                                            +btn("btn-sec btn-icon","Xem chi tiết","","","fa-solid fa-arrow-right")
+
+                    .swiper-pagination
+
+    +sectionProcess()
+
+    section.sec-serprice
+        .serprice.ss-pd-100
+            .why-choose-bg
+                +img("why-choose-bg.png")
+            .container 
+                .serprice-wrap 
+                    .serprice-row.row 
+                        .serprice-col.col
+                            .serprice-desc
+                                +headGroup("Báo giá một đơn hàng qua hệ thống","cl-white")
+                                p.text.cl-white(data-aos="fade-up" data-aos-delay="200") Cảm ơn Quý khách hàng đã tin tưởng và sử dụng dịch vụ của chúng tôi.
+                                .desc(data-aos="fade-up" data-aos-delay="400")
+                                    p.txt.fw-6.cl-white Chi phí đơn hàng:
+                                    p.sumb.fw-6.cl-white Tiền hàng + Phí dịch vụ + Phí ship nội địa (Trung quốc ) + Phí cân nặng
+
+                                .serprice-btn(data-aos="fade-up" data-aos-delay="600")
+                                    +btn("btn-pri btn-icon","Liên hệ ngay","","","fa-solid fa-arrow-right")
+
+                        .serprice-col.col 
+                            .serprice-img(data-aos="fade-left")
+                                .inner 
+                                    +img("serprice.png")
+
+    section.sec-yhave 
+        .yhave.ss-pd-100
+            .container 
+                .yhave-wrap 
+
+                    .yhave-row.row 
+                        .yhave-col.col.col-6
+                            +headGroup("Quý khách sẽ được gì khi <br> đến với <span class=\"cl-sec\">bichchina.vn?</span>","head-center mb-32")
+                            .yhave-desc 
+                                .yhave-list 
+                                    .yhave-item(data-aos="fade-up")
+                                        .ic 
+                                            +img("yhave-ic.png")
+                                        p.desc Áp dụng hệ thống phần mềm đặt hàng thông minh, quý khách chủ động chọn hàng trực tiếp trên website của xưởng bên Trung Quốc mà không phải qua bất kỳ bên trung gian khác
+                                    .yhave-item(data-aos="fade-up")
+                                        .ic 
+                                            +img("yhave-ic.png")
+                                        p.desc Hàng hoá được chúng tôi kiểm tra kỹ tại kho.
+                                    .yhave-item(data-aos="fade-up")
+                                        .ic 
+                                            +img("yhave-ic.png")
+                                        p.desc Đội ngũ tư vấn chuyên nghiệp, nhiệt tình, am hiểu các loại nguồn hàng Trung Quốc và các dịch vụ vận chuyển ký gửi hàng hoá Trung Quốc <=> Việt Nam.
+                                    .yhave-item(data-aos="fade-up")
+                                        .ic 
+                                            +img("yhave-ic.png")
+                                        p.desc Giá cả dịch vụ chúng tôi đưa ra luôn cạnh tranh tốt hơn, đảm bảo giá cả minh bạch, rõ ràng. mức giá rẻ hơn cạnh tranh thị trường Việt Nam
+                                    .yhave-item(data-aos="fade-up")
+                                        .ic 
+                                            +img("yhave-ic.png")
+                                        p.desc Quy trình làm việc chuyên nghiệp, trách nhiệm và minh bạch.
+                                    .yhave-item(data-aos="fade-up")
+                                        .ic 
+                                            +img("yhave-ic.png")
+                                        p.desc Cam kết thời gian và đảm bảo đơn hàng cho quý khách.
+
+                        .yhave-col.col.col-6
+                            .yhave-img(data-aos="zoom-in")
+                                .inner
+                                    +img("yhave-img.png")
+
+    +sectionReview()
+
+    section.sec-surser
+        .surser
+            .container 
+                .surser-wrap 
+                    +headGroup("Cam kế dịch vụ","head-center mb-80")
+                        p.desc Bích China luôn cố gắng không ngừng nghỉ mang lại cho khách hàng dịch vụ mua hàng tốt nhất, uy tín nhất, vận chuyển nhanh chóng nhất, mang lại sự hài lòng khi khách hàng sử dụng dịch vụ Order hàng Trung Quốc của chúng tôi.
+                .surser-bdy 
+                    .surser-inner 
+                        .surser-thumb
+                            .cir 
+                                .cir-inner
+                                    span.dot 
+                                    span.dot 
+                                    span.dot 
+                                    span.dot 
+                            .surser-thumb-img
+                                .surser-thumb-inner
+                                    .inner 
+                                        +img("surser-thumb.png")
+
+                    .surser-list 
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-1.png")
+                            .desc
+                                h3.tt.t-20.fw-6 100% GIẢM CHI PHÍ ĐẦU VÀO
+                                p.text Chúng tôi muốn mang đến giải pháp bền vững và bền vững với mỗi khách hàng, vì vậy giảm chi phí đầu vào mang lại lợi ích cho song phương, đó là điều chúng tôi hướng đến
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-2.png")
+                            .desc
+                                h3.tt.t-20.fw-6 PHÁP LÝ ĐẦY ĐỦ
+                                p.text Đáp ứng đầy đủ quy trình thủ tục của Hải quan 2 quốc gia và các quy định về thuế. Đầy đủ giấy tờ, chứng nhận xuất xứ, hóa đơn
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-3.png")
+                            .desc
+                                h3.tt.t-20.fw-6 ĐÀM PHÁN CHUYÊN SÂU
+                                p.text Cam kết mang lại cho bạn giá gốc tận xưởng, tận nhà máy và bạn không cần biết về nghiệp vụ hay nói tiếng Trung. Chúng tôi lo từ A - Z
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-4.png")
+                            .desc
+                                h3.tt.t-20.fw-6 VẬN CHUYỂN  NHANH CHÓNG, AN TOÀN
+                                p.text Cam kết về bảo hộ hàng hóa cho từng đơn hàng, đa dạng phương thức vận chuyển cho từng nhu cầu: đường thủy, đường bộ, Ghép cont, hàng không,...
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-5.png")
+                            .desc
+                                h3.tt.t-20.fw-6 TÌM ĐÚNG NGUỒN HÀNG
+                                p.text Chúng tôi có đội ngũ chuyên viên trong tìm nguồn hàng kinh doanh tại thị trường Trung Quốc, quen biết rộng với các nhà cung cấp
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-6.png")
+                            .desc
+                                h3.tt.t-20.fw-6 BẢO MẬT THÔNG TIN TUYỆT ĐỐI
+                                p.text Đây là cam kết lớn nhất của chúng tôi để bảo vệ khách hàng của mình, tránh hoàn toàn rủi ro việc bị soi mói và cạnh tranh từ đối thủ
+
+    +secConctact()
+
+    section.sec-news-cate 
+        .news-cate.ss-pd-80
+            .container 
+                .news-cate-wrap
+                    .dflex-wr.mb-48
+                        +headGroup("Cập nhật xu hướng mới, <br>nắm bắt <span class='cl-sec'> cơ hội lớn!</span>","")
+                        +btn("btn-pri btn-icon","Tất cả tin tức","","","fa-solid fa-arrow-right")
+                    .news-cate-slider.swiper-rows-3
+                        +swiper("row rows-3")
+                            .swiper-slide.col
+                                +newsItem("news-1.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-2.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-3.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-2.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-3.jpg")
+                        +boxNavi("")
+                        .swiper-act.dflex-center.mt-40
+                            .swiper-pagination 

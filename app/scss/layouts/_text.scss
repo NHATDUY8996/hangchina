@@ -1,0 +1,183 @@
+// title
+.title {
+    &-48 {
+        @include fz-48;
+    }
+    &-40 {
+        @include fz-40;
+    }
+    &-36 {
+        @include fz-36;
+    }
+    &-32 {
+        @include fz-32;
+    }
+    &-24 {
+        @include fz-24;
+    }
+}
+
+// text
+
+.t {
+    &-center {
+        text-align: center;
+    }
+
+    &-balance {
+        text-wrap: balance;
+    }
+
+    &-upper {
+        text-transform: uppercase;
+    }
+
+    &-right {
+        text-align: right;
+    }
+
+    &-left {
+        text-align: left;
+    }
+}
+
+// font-style
+.italic {
+    font-style: italic;
+}
+
+.f {
+    &-pri {
+        font-family: var(--font-pri);
+    }
+
+    &-sec {
+        font-family: var(--font-sec);
+    }
+}
+
+// font weight
+.fw {
+    &-3 {
+        font-weight: 300;
+    }
+
+    &-4 {
+        font-weight: 400;
+    }
+
+    &-5 {
+        font-weight: 500;
+    }
+
+    &-6 {
+        font-weight: 600;
+    }
+
+    &-7 {
+        font-weight: 700;
+    }
+
+    &-8 {
+        font-weight: 800;
+    }
+
+    &-b {
+        font-weight: bold;
+    }
+}
+
+// font size
+.t {
+    &-9 {
+        @include fz-9;
+    }
+
+    &-11 {
+        @include fz-11;
+    }
+
+    &-12 {
+        @include fz-12;
+    }
+
+    &-14 {
+        @include fz-14;
+    }
+
+    &-16 {
+        @include fz-16;
+    }
+
+    &-18 {
+        @include fz-18;
+    }
+
+    &-20 {
+        @include fz-20;
+    }
+
+    &-24 {
+        @include fz-24;
+    }
+
+    &-28 {
+        @include fz-28;
+    }
+
+    &-32 {
+        @include fz-32;
+    }
+
+    &-40 {
+        @include fz-40;
+    }
+
+    &-48 {
+        @include fz-48;
+    }
+
+    &-60 {
+        @include fz-60;
+    }
+
+    &-56 {
+        @include fz-56;
+    }
+
+    &-64 {
+        @include fz-64;
+    }
+
+    &-72 {
+        @include fz-72;
+    }
+
+    &-80 {
+        @include fz-80;
+    }
+}
+
+// color
+
+.cl {
+    &-pri {
+        color: var(--color-pri);
+    }
+
+    &-sec {
+        color: var(--color-sec);
+    }
+
+    &-black {
+        color: var(--black);
+    }
+
+    &-white {
+        color: var(--white);
+    }
+
+    &-tt {
+        color: var(--color-text);
+    }
+}

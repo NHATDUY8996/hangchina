@@ -1,0 +1,80 @@
+.select2-container {
+    &.select2-container--open {
+        .select2-selection__arrow {
+            transform: rotate(180deg);
+        }
+
+        .select2-dropdown--below {
+            border-top: 1px solid #aaa;
+        }
+    }
+
+    .select2-selection--single {
+        font-size: 1.6rem !important;
+        color: var(--color-text) !important;
+        font-weight: 500 !important;
+        height: 100% !important;
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        background-color: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+
+        &.custom-selection {
+            height: 4.8rem;
+            padding: 1rem 1.6rem !important;
+            background-color: #42b3f2;
+            border-radius: var(--rds-8) !important;
+            border: 1px solid var(--white) !important;
+
+            @include max($res-mobile-max) {
+                height: 4.2rem;
+            }
+
+            .select2-selection__rendered {
+                color: white !important;
+            }
+
+            .select2-selection__arrow {
+                filter: var(--filter-white);
+            }
+        }
+    }
+
+    .select2-selection__rendered {
+        font-size: 1.6rem !important;
+        color: var(--color-text) !important;
+        font-weight: 400 !important;
+        padding: 0 !important;
+
+        @include max($res-mobile-max) {
+            font-size: 1.4rem !important;
+        }
+    }
+
+    .select2-selection__arrow {
+        background-image: url(../assets/images/angle-down.png);
+        background-repeat: no-repeat;
+        background-size: 100%;
+        position: static !important;
+        width: 2.4rem !important;
+        height: 2.4rem !important;
+        display: block !important;
+        @include transition(0.2s, ease);
+
+        > b {
+            display: none;
+        }
+    }
+
+    .select2-results__option--highlighted {
+        &.select2-results__option--selectable {
+            background-color: var(--color-pri);
+        }
+    }
+
+    .select2-results__option--selectable {
+        @include transition(0.2s, ease);
+    }
+}

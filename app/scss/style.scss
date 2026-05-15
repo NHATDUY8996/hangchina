@@ -1,0 +1,63 @@
+// Library
+@import url("../assets/library/fontawesome/css/all.css");
+@import url("../assets/library/fontawesome/fontawesome/fontawesome.css");
+@import url("../assets/library/aos/aos.css");
+@import url("../assets/library/swiper/swiper-bundle.min.css");
+@import url("../assets/library/splitting/splitting.css");
+@import url("../assets/library/select2/select2.min.css");
+@import url("../assets/library/fancybox/fancybox.css");
+@import url("../assets/library/splide/splide.min.css");
+// @import url("../assets/library/gallery/lightgallery.min.css");
+// @import url("../assets/library/datetime/daterangepicker.css");
+// @import url("../assets/library/magnify/magnify.css");
+// @import url("../assets/library/animate/animate.min.css");
+// @import url("../assets/library/fullpage/fullpage.min.css");
+
+// Core
+@import "./core/reset";
+@import "./core/mixin";
+@import "./core/variable";
+@import "./core/mona";
+@import "./core/font";
+@import "./core/base";
+
+// Component
+@import "./components/header";
+@import "./components/footer";
+@import "./components/childPages";
+
+// Layout
+@import "./layouts/btn";
+@import "./layouts/flex";
+@import "./layouts/keyframe";
+@import "./layouts/hambuger";
+@import "./layouts/breadcrumbs";
+@import "./layouts/social";
+@import "./layouts/text";
+@import "./layouts/page-numbers";
+@import "./layouts/swiper";
+@import "./layouts/select2";
+@import "./layouts/animations";
+@import "./layouts/popup";
+@import "./layouts/contact-fixed";
+@import "./layouts/form";
+@import "./layouts/_smenu";
+@import "./layouts/_mobile";
+@import "./layouts/banner";
+@import "./layouts/heading-section";
+@import "./layouts/distance";
+@import "./layouts/backToTop";
+@import "./layouts/noti";
+@import "./layouts/stars";
+// @import "./layouts/datepicker";
+// @import "./layouts/fullPage";
+// @import "./layouts/range-slider";
+// @import "./layouts/amount";
+
+// Pages
+@import "./pages/home";
+@import "./pages/common";
+@import "./pages/services";
+@import "./pages/duy";
+@import "./pages/about";
+

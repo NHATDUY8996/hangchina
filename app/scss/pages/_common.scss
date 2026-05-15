@@ -1,0 +1,330 @@
+// tab slide
+.tab-wrap-block {
+    position: relative;
+    max-width: 100%;
+    &::after,
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        height: 100%;
+        width: 15%;
+        pointer-events: none;
+        display: none;
+        transition: all 0.3s;
+    }
+
+    &.fade-left {
+        &::before {
+            display: block;
+            background: linear-gradient(-90deg, rgba(255, 255, 255, 0) 0%, #fff 80%);
+            left: 0;
+        }
+    }
+
+    &.fade-right {
+        &::after {
+            display: block;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 80%);
+            right: 0;
+        }
+    }
+
+    .tab-wrap {
+        overflow: auto hidden;
+
+        &::-webkit-scrollbar {
+            width: 0.5rem;
+            height: 0.1rem;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: transparent;
+        }
+    }
+
+    .tab-list {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .tab-item {
+        height: 3.2rem;
+        @include mid-flex;
+        border-radius: 100rem;
+        padding: 0.8rem 1.6rem;
+        border: 1px solid var(--gray);
+        @include transition(0.3s, ease);
+        .txt {
+            @include fz-14;
+            color: var(--gray);
+            font-weight: 600;
+            white-space: nowrap;
+            @include transition(0.3s, ease);
+        }
+
+        &.active {
+            border-color: var(--color-pri);
+            .txt {
+                color: var(--color-pri);
+            }
+        }
+
+        @include hover() {
+            border-color: var(--color-pri);
+            .txt {
+                color: var(--color-pri);
+            }
+        }
+    }
+}
+
+// background absolute
+.bg-ab {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// decor absoulte
+.img-ab,
+.decor-ab {
+    position: absolute;
+}
+
+// ab-full
+.ab-full {
+    display: block;
+    position: absolute;
+    inset: 0;
+}
+
+// share
+.icon-coppy-link,
+.share-link-js {
+    position: relative;
+    z-index: 5 !important;
+
+    &.active {
+        &::before,
+        &::after {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        &::after {
+            transition-delay: 0.2s;
+        }
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 0.5rem solid transparent;
+        border-right: 0.5rem solid transparent;
+        border-top: 0.5rem solid var(--color-pri);
+        transform: translate(0, calc(-100% - 0.1rem));
+        right: 1.6rem;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &::before {
+        content: attr(data-text);
+        position: absolute;
+        display: flex;
+        align-items: center;
+        top: -110%;
+        left: 0;
+        font-size: 1.4rem;
+        font-weight: 500;
+        font-style: normal;
+        line-height: 120%;
+        border-radius: 0.4rem;
+        width: max-content;
+        min-height: 3rem;
+        padding: 0rem 1rem;
+        background: var(--color-pri);
+        color: #fff;
+        opacity: 0;
+        pointer-events: none;
+        @include transition(0.3s, ease);
+
+        @include max(1199px) {
+            top: -110%;
+        }
+    }
+}
+
+// see more
+.readJs {
+    &.hidden {
+        .contentJs {
+            position: relative;
+            max-height: 32rem;
+            overflow: hidden;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 40%;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+            }
+        }
+
+        .view-more {
+            i {
+                transform: rotate(180deg);
+            }
+        }
+    }
+}
+
+// hidden sec
+.sec-hidden {
+    overflow: hidden;
+}
+
+// scroll grab
+.areaScrollJs {
+    overflow: auto hidden;
+    padding-bottom: 1rem;
+
+    &.is-scroll {
+        cursor: grab;
+        user-select: none;
+    }
+
+    &.active {
+        cursor: grabbing;
+    }
+}
+
+// btn-wrap
+.btn-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+// content js
+.content-js {
+    .desc {
+        &.show {
+            display: block;
+        }
+
+        &.hide {
+            @include lc(4);
+        }
+    }
+}
+
+.mode-lighten {
+    mix-blend-mode: lighten;
+}
+
+.relative {
+    position: relative;
+}
+
+.t-tag {
+    @include mid-flex;
+    position: absolute;
+    width: fit-content;
+    max-width: 12rem;
+    height: 3.2rem;
+    background-color: var(--white);
+    color: var(--color-sec);
+    border-radius: 0.4rem;
+    padding: 0.4rem 0.8rem;
+
+    @include max($mobile-max) {
+        font-size: 1.2rem;
+        height: 2.8rem;
+    }
+
+    .txt {
+        @include lc(1);
+    }
+}
+
+.info-sub {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+
+    @include max($res-mobile-max) {
+        gap: 1.2rem;
+    }
+
+    .t-info {
+        @include fz-14;
+        color: var(--gray);
+
+        > img {
+            @include item-shrink(2rem);
+            display: inline-flex;
+            margin-right: 0.4rem;
+            vertical-align: top;
+        }
+
+        span {
+            line-height: 150%;
+        }
+    }
+}
+
+.mona-mess-empty,
+.mona-empty,
+.text-dont {
+    width: fit-content;
+    padding: 0.4rem 1rem;
+    background-color: var(--color-pri);
+    color: white !important;
+    border-radius: 0.4rem;
+    margin: 0 auto;
+}
+
+.bg-ln {
+    background: var(--color-linear);
+}
+
+.go-link {
+    color: var(--color-sec);
+    @include fz-18;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    @include transition(0.3s, ease);
+    @include hover() {
+        color: var(--color-pri);
+    }
+}

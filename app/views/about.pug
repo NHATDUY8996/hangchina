@@ -1,0 +1,71 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    +bannerHero("Giới thiệu","Chúng tôi cung cấp các giải pháp vận tải uy tín và hiệu quả, đáp ứng trọn vẹn mọi nhu cầu vận chuyển của khách hàng.","bn-2.jpg")
+
+    +sectionProcess()
+
+    section.sec-surser
+        .surser
+            .container 
+                .surser-wrap 
+                    +headGroup("Cam kế dịch vụ","head-center mb-80")
+                        p.desc Bích China luôn cố gắng không ngừng nghỉ mang lại cho khách hàng dịch vụ mua hàng tốt nhất, uy tín nhất, vận chuyển nhanh chóng nhất, mang lại sự hài lòng khi khách hàng sử dụng dịch vụ Order hàng Trung Quốc của chúng tôi.
+                .surser-bdy 
+                    .surser-inner 
+                        .surser-thumb
+                            .cir 
+                                .cir-inner
+                                    span.dot 
+                                    span.dot 
+                                    span.dot 
+                                    span.dot 
+                            .surser-thumb-img
+                                .surser-thumb-inner
+                                    .inner 
+                                        +img("surser-thumb.png")
+
+                    .surser-list 
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-1.png")
+                            .desc
+                                h3.tt.t-20.fw-6 100% GIẢM CHI PHÍ ĐẦU VÀO
+                                p.text Chúng tôi muốn mang đến giải pháp bền vững và bền vững với mỗi khách hàng, vì vậy giảm chi phí đầu vào mang lại lợi ích cho song phương, đó là điều chúng tôi hướng đến
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-2.png")
+                            .desc
+                                h3.tt.t-20.fw-6 PHÁP LÝ ĐẦY ĐỦ
+                                p.text Đáp ứng đầy đủ quy trình thủ tục của Hải quan 2 quốc gia và các quy định về thuế. Đầy đủ giấy tờ, chứng nhận xuất xứ, hóa đơn
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-3.png")
+                            .desc
+                                h3.tt.t-20.fw-6 ĐÀM PHÁN CHUYÊN SÂU
+                                p.text Cam kết mang lại cho bạn giá gốc tận xưởng, tận nhà máy và bạn không cần biết về nghiệp vụ hay nói tiếng Trung. Chúng tôi lo từ A - Z
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-4.png")
+                            .desc
+                                h3.tt.t-20.fw-6 VẬN CHUYỂN  NHANH CHÓNG, AN TOÀN
+                                p.text Cam kết về bảo hộ hàng hóa cho từng đơn hàng, đa dạng phương thức vận chuyển cho từng nhu cầu: đường thủy, đường bộ, Ghép cont, hàng không,...
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-5.png")
+                            .desc
+                                h3.tt.t-20.fw-6 TÌM ĐÚNG NGUỒN HÀNG
+                                p.text Chúng tôi có đội ngũ chuyên viên trong tìm nguồn hàng kinh doanh tại thị trường Trung Quốc, quen biết rộng với các nhà cung cấp
+                        .surser-item(data-aos="zoom-in")
+                            .icon 
+                                +img("surser-6.png")
+                            .desc
+                                h3.tt.t-20.fw-6 BẢO MẬT THÔNG TIN TUYỆT ĐỐI
+                                p.text Đây là cam kết lớn nhất của chúng tôi để bảo vệ khách hàng của mình, tránh hoàn toàn rủi ro việc bị soi mói và cạnh tranh từ đối thủ
+
+    +secConctact()

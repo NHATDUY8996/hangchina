@@ -1,0 +1,64 @@
+.head-gr {
+    &.head-center {
+        .head-gr-wrap {
+            @include flex-col;
+            align-items: center;
+            row-gap: 0.6rem;
+            text-align: center;
+            margin: 0 auto;
+        }
+    }
+
+    &.head-center-w {
+        .head-gr-wrap {
+            max-width: 70%;
+            margin: 0 auto;
+
+            @include max($res-tablet-md-max) {
+                max-width: 100%;
+            }
+        }
+    }
+
+    &.head-flex {
+        .head-gr-wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .title {
+            max-width: 60%;
+
+            @include max($mobile-max) {
+                max-width: none;
+            }
+        }
+    }
+
+    .head-gr-wrap {
+        @include max($mobile-max) {
+            text-align: center;
+        }
+    }
+
+    &.add-class {
+        @include min($res-mobile-min) {
+            .txt {
+                opacity: 0;
+                visibility: hidden;
+                @include transition(0.8s, linear, 0.4s);
+            }
+        }
+    }
+
+    &.is-inview {
+        @include min($res-mobile-min) {
+            .txt {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+}

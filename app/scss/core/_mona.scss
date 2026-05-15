@@ -1,0 +1,251 @@
+.editor-content {
+  color: var(--color-text);
+  font-size: 1.6rem;
+
+    * {
+        font-family: var(--font-pri) !important;
+    }
+
+    strong,
+    b {
+        font-weight: 600;
+    }
+
+    em,
+    i {
+        font-style: italic;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        line-height: 1.3;
+        margin-bottom: 0.5em;
+        margin-top: 0.6em;
+    }
+
+    p {
+        margin: 1rem 0;
+    }
+
+    ul,
+    ol {
+        margin: 1rem 0;
+        list-style-position: inside;
+    }
+
+    ul ul,
+    ul ol,
+    ol ul,
+    ol ol {
+        margin-left: 1rem;
+    }
+
+    ul {
+        list-style-type: disc;
+    }
+
+    ol {
+        list-style-type: decimal;
+    }
+
+    ul ul,
+    ol ul {
+        list-style-type: circle;
+    }
+
+    ol ol,
+    ul ol {
+        list-style-type: lower-latin;
+    }
+
+  img,
+  iframe {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+    blockquote {
+        quotes: "\201C" "\201D" "\2018" "\2019";
+
+        &::before {
+            color: #ccc;
+            content: open-quote;
+            font-size: 4em;
+            line-height: 0.1rem;
+            margin-right: 0.25em;
+            vertical-align: -0.4em;
+        }
+
+        p {
+            display: inline;
+        }
+    }
+
+    table {
+        border-collapse: collapse;
+        max-width: 100%;
+        margin: 1rem 0;
+        border: 1px solid #e1e1e1;
+
+        th,
+        td {
+            border-right: 1px solid #e1e1e1;
+            border-bottom: 1px solid #e1e1e1;
+            padding: 5px 10px;
+            vertical-align: middle;
+        }
+    }
+
+    .mona-youtube-wrap {
+        position: relative;
+        height: 0;
+        padding-top: 56.25%;
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .mona-table-wrap {
+        overflow: auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+    }
+
+    h2 {
+        font-size: 2.6rem;
+    }
+
+    h3 {
+        font-size: 2.4rem;
+    }
+
+    h4 {
+        font-size: 2.2rem;
+    }
+
+    h5 {
+        font-size: 2.1rem;
+    }
+
+    h6 {
+        font-size: 2rem;
+    }
+
+    a {
+        color: blue;
+        word-break: break-all;
+    }
+
+    .wp-caption {
+        width: 100% !important;
+        border: none;
+
+    .wp-caption-text {
+      font-size: 1.6rem;
+      display: block;
+      padding-left: 1rem !important;
+      border-left: 2px solid var(--color-pri);
+      margin-top: 1.2rem !important;
+      text-align: left;
+    }
+  }
+
+    .box-quote {
+        padding-left: 2rem !important;
+        border-left: 2px solid var(--color-pri);
+        margin-top: 1.6rem !important;
+
+        p {
+            color: #171717;
+            font-size: 2.4rem;
+            font-weight: 500;
+            font-style: italic;
+            padding-bottom: 3.2rem !important;
+
+            @media (max-width: 1199px) {
+                padding-bottom: 1.6rem !important;
+            }
+        }
+
+        span {
+            font-size: #525252;
+        }
+    }
+
+    iframe {
+        aspect-ratio: 16/9;
+        object-fit: cover;
+    }
+
+    pre {
+        > code {
+            position: relative;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--color-pri);
+            background: rgba(57, 59, 209, 0.1);
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 0.4rem;
+            width: fit-content;
+            cursor: pointer;
+
+            &.active {
+                &::before {
+                    opacity: 1;
+                    pointer-events: auto;
+                    transform: translate(0, 0);
+                }
+            }
+
+            &::before {
+                content: "Copied!";
+                position: absolute;
+                display: flex;
+                align-items: center;
+                top: -100%;
+                right: 0;
+                font-size: 1.4rem;
+                font-weight: 400;
+                font-style: normal;
+                line-height: 120%;
+                border-radius: 0.4rem;
+                min-height: 3rem;
+                padding: 0rem 1rem;
+                background: #525252;
+                color: #fff;
+                transform: translate(1rem, 0);
+                opacity: 0;
+                pointer-events: none;
+                @include transition(0.2s, ease);
+            }
+
+            &::after {
+                content: "\f0c5";
+                font-family: "Font Awesome 6 Pro";
+                font-style: normal;
+            }
+        }
+    }
+}

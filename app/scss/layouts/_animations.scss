@@ -1,0 +1,203 @@
+.effectShine {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        z-index: 2;
+        display: block;
+        content: "";
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%);
+        transform: skewX(-25deg);
+    }
+
+    @include hover() {
+        &::before {
+            animation: shine 0.5s ease-in forwards;
+        }
+    }
+}
+
+.bounce-in-right {
+    @include min($res-mobile-min) {
+        transform: translate3d(6000px, 0, 0) scaleX(3);
+    }
+}
+
+.revealAni {
+    @include min($res-mobile-min) {
+        visibility: hidden;
+        overflow: hidden;
+    }
+
+    img {
+        @include min($res-mobile-min) {
+            transform-origin: left;
+        }
+    }
+}
+
+.bounce-in-left {
+    @include min($res-mobile-min) {
+        transform: translate3d(-3000px, 0, 0) scaleX(3);
+    }
+}
+
+.upDownAni {
+    animation: upDown 2.4s ease infinite;
+}
+
+.bounce {
+    animation: bounce 1.5s infinite ease-in-out;
+
+    @media (max-width: 1720px) {
+        animation: bounce2 1.5s infinite ease-in-out;
+    }
+
+    @media (max-width: 1025) {
+        animation: bounce3 1.5s infinite ease-in-out;
+    }
+}
+
+// text animation
+.text-hori {
+    @include min($res-mobile-min) {
+        .char {
+            transition: 0.6s calc(var(--char-index) * 0.02s) ease-in-out;
+            transform: translateX(4rem);
+            opacity: 0;
+        }
+    }
+}
+
+.text-verti {
+    @include min($res-mobile-min) {
+        .char {
+            transition: 0.6s calc(var(--char-index) * 0.02s) ease-in-out;
+            transform: translateY(4rem);
+            opacity: 0;
+        }
+    }
+}
+
+.text-scale {
+    @include min($res-mobile-min) {
+        .char {
+            transition: 0.6s calc(var(--char-index) * 0.02s) ease-in-out;
+            transform: scale(0);
+            opacity: 0;
+        }
+    }
+}
+
+.text-fade {
+    @include min($res-mobile-min) {
+        .word {
+            opacity: 0;
+            transition: 0.6s calc(var(--word-index) * 0.1s) ease-in-out;
+        }
+    }
+}
+
+.scroll-parallax {
+    clip-path: inset(0% 0% 0% 0%);
+
+    .img-parallax {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        right: 0;
+        clip-path: inset(0% 0% 0% 0%);
+        @include transition(0.6s, ease);
+    }
+}
+
+.effect-hover {
+    position: relative;
+
+    &::after,
+    &::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        @include transition(0.4s, ease);
+    }
+
+    &::before {
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+    &::after {
+        z-index: 2;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        border: 2px solid var(--white);
+        opacity: 0;
+        border-radius: inherit;
+    }
+
+    @include hover() {
+        &::before {
+            pointer-events: auto;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        &::after {
+            transform: translate(-50%, -50%) scale(0.9);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+}
+
+.is-inview,
+.active {
+    @include min($res-mobile-min) {
+        .bounce-in-right {
+            animation: bounce-in-right 0.8s ease forwards;
+        }
+
+        .bounce-in-left {
+            animation: bounce-in-left 0.8s ease forwards;
+        }
+
+        .text-hori {
+            .char {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .text-verti {
+            .char {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .text-scale {
+            .char {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .text-fade {
+            .word {
+                opacity: 0;
+                transition: 0.6s calc(var(--word-index) * 0.1s) ease-in-out;
+            }
+        }
+    }
+}

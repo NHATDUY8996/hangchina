@@ -1,0 +1,125 @@
+.btn {
+    --btn: 5.6rem;
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-pri);
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: var(--btn);
+    border-radius: var(--rds-100);
+    padding: 1rem 2.4rem;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    @include transition(0.4s, ease);
+
+    @include max($res-mobile-max) {
+        padding: 1rem 1.6rem;
+        --btn: 4rem;
+    }
+
+    @include hover() {
+        &::after {
+            width: 100%;
+            left: 0;
+        }
+    }
+
+    .txt {
+        font-size: 1.6rem;
+        color: var(--white);
+        font-weight: 500;
+        @include transition(0.4s, ease);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: 0%;
+        top: 0;
+        width: 0%;
+        height: 100%;
+        @include transition(0.4s, ease);
+    }
+
+    &.active {
+        @include hover() {
+            &::after {
+                width: 100%;
+                left: 0;
+            }
+        }
+    }
+
+    &.btn-sm {
+        --btn: 3.2rem;
+        padding: 0.8rem 1.6rem;
+        .txt {
+            font-size: 1.4rem;
+        }
+    }
+
+    &.btn-pri {
+        background: var(--color-sec);
+        border: 1px solid var(--color-sec);
+        .txt {
+            color: white;
+        }
+        &::after {
+            background: white;
+        }
+
+        .icon {
+            color: white;
+        }
+
+        @include hover() {
+            .txt,
+            .icon {
+                color: var(--color-sec);
+            }
+        }
+    }
+
+    &.btn-sec {
+        background-color: white;
+        border: 1px solid var(--color-sec);
+        &::after {
+            background-color: var(--color-sec);
+        }
+
+        .txt {
+            color: var(--color-sec);
+        }
+
+        @include hover() {
+            .txt {
+                color: white;
+            }
+        }
+    }
+
+    &.btn-icon {
+        gap: 0.5rem;
+        .icon {
+            width: 2.4rem;
+            @include mid-flex;
+            i {
+                font-size: 1.8rem;
+                @include transition(0.3s, ease);
+            }
+        }
+    }
+
+    &.has-shadow {
+        box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    * .wpcf7-spinner {
+        position: absolute;
+    }
+}

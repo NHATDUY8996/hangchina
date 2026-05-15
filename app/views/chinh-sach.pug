@@ -1,0 +1,176 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    section.sec-bn-hero
+        .bn-hero.relative
+            .bg-ab
+                +img("bn-1.jpg")
+                +img("bn-1.jpg","bn-mb")
+            .container 
+                .bn-hero-wrap 
+                    h2.title-bn.title-48.fw-7(data-aos="zoom-in") Chính sách
+                    p.subtitle-bn(data-aos="zoom-in") Quy trình giao nhận chặt chẽ, đảm bảo hàng hóa lưu thông thông suốt từ kho Trung Quốc đến tận tay khách hàng.
+                    +breadcrumbs([
+                        {label: "Trang chủ" },
+                        {label: "Chính sách"},
+                    ],"fade-right")
+
+    section.sec-newsdt
+        .newsdt
+            .container 
+                .newsdt-wr 
+                    .newsdt-row.row 
+                        .newsdt-col.col
+                            .newsdt-desc 
+                                .editor-content 
+                                    h2  Chính sách giao hàng nội địa Việt Nam và lưu kho
+                                    h3 1. Chi phí trên 1 đơn hàng
+                                    +img("tb-1.jpg")
+                                    +img("tb-2.jpg")
+
+                                    table
+                                        thead
+                                            tr
+                                                th Chi tiết
+                                                th Chi phí / Ghi chú
+                                        tbody
+                                            tr
+                                                td Giá sản phẩm
+                                                td Là giá sản phẩm niêm yết trên website Trung Quốc
+                                            tr
+                                                td Phí ship nội địa Trung Quốc
+                                                td Phí chuyển hàng từ nhà cung cấp đến kho TQ của chúng tôi
+                                            tr
+                                                td Phí đóng gói (Tùy chọn)
+                                                td Phí đóng gói theo yêu cầu khách hàng
+                                            tr
+                                                td Phí kiểm đếm (Tùy chọn)
+                                                td Dịch vụ kiểm tra thực tế hàng hóa trước khi gửi
+
+                                    h3 2. Tiền hàng
+                                    p Giải thích ngắn: Tiền hàng được tính theo giá bán niêm yết trên website hoặc theo thỏa thuận với nhà cung cấp.
+
+                                    h3 3. Phí mua hàng và phí vận chuyển cân nặng
+                                    table
+                                        thead
+                                            tr
+                                                th Tài khoản (Tiền mua/tháng)
+                                                th Đặt cọc
+                                                th Phí mua hàng
+                                        tbody
+                                            tr
+                                                td Vàng (0 - 50 triệu)
+                                                td 80%
+                                                td 2%
+                                            tr
+                                                td Bạch kim (50 - 100 triệu)
+                                                td 80%
+                                                td 1.2%
+                                            tr
+                                                td Kim cương (>100 triệu)
+                                                td 60%
+                                                td 1%
+
+                                    table
+                                        thead
+                                            tr
+                                                th Dịch vụ
+                                                th Hà Nội (Cân thực)
+                                                th Hồ Chí Minh (Cân thực)
+                                        tbody
+                                            tr
+                                                td Vận chuyển nhanh
+                                                td 17,000 / kg
+                                                td 23,000 / kg
+                                            tr
+                                                td Thương mại điện tử
+                                                td 19,000 / kg
+                                                td 25,000 / kg
+
+                                    .note-editor
+                                        h3 
+                                            strong Lưu ý:
+                                        ul 
+                                            li Đơn hàng đặt trên 5tr ở bất kỳ tài khoản nào sẽ được tính giá ở mức tài khoản Kim Cương
+                                            li Cách tính phí cân nặng: Phí vận chuyển trung việt sẽ tính theo kết quả lớn nhất giữa tính theo cân nặng và tiền khối
+                                            li Chi phí vận chuyển tính về tại Kho HN hoặc HCM. Có thể phát sinh ship nội thành HN hoặc HCM ( Cập nhật tại Bảng giao hàng mục Chính sách )
+
+                                .newsdt-desc-inner 
+                                    .social-wr
+                                        p.txt Chia sẻ:
+                                        +social([
+                                            {socialLink: 'social-1.png'},
+                                            {socialLink: 'social-2.png'},
+                                            {socialLink: 'social-3.png'}
+                                        ])
+
+                        .newsdt-col.col
+                            .newsdt-inner 
+                                .newsdt-sub 
+                                    h3.tt Danh mục tin tức
+                                    ul.list 
+                                        li.item 
+                                            a(href="#") Nguồn hàng Trung Quốc giá rẻ cực kỳ 
+                                        li.item 
+                                            a(href="#") Xu hướng
+                                        li.item 
+                                            a(href="#") Logistic
+
+
+                                .newsdt-gr.bg-pri
+                                    .newsdt-lb
+                                        span.txt Hỗ trợ 24/7
+                                    .ft-tool-list 
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-5.png")
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-6.png")
+                                .newsdt-gr.bg-pri
+                                    .newsdt-lb
+                                        span.txt Cài đặt công cụ đặt hàng
+                                    .ft-tool-list 
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-7.png")
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-8.png")
+                                    p.text (Lưu ý: chỉ sử dụng trên máy tính)
+
+
+                                .newsdt-thumb 
+                                    .newsdt-thumb-bg 
+                                        +img("newsdt-thumb.jpg")
+
+    +secConctact()
+
+    section.sec-news-cate
+        .news-cate.ss-pd-80
+            .container 
+                .news-cate-wrap
+                    .dflex-wr.mb-48
+                        +headGroup("Chính sách liên quan","")
+                        +btn("btn-pri btn-icon","Tất cả tin tức","","","fa-solid fa-arrow-right")
+                    .news-cate-slider.swiper-rows-3
+                        +swiper("row rows-3")
+                            .swiper-slide.col
+                                +newsItem("news-1.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-2.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-3.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-2.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-3.jpg")
+                        +boxNavi("")
+                        .swiper-act.dflex-center.mt-40
+                            .swiper-pagination 
+

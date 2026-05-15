@@ -1,0 +1,95 @@
+// full page
+
+.fp-is-overflow {
+    >.fp-overflow {
+        // overflow: hidden;
+
+        &::-webkit-scrollbar {
+            width: 0.5rem;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #ccc;
+            border-radius: 2rem;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: var(--color-pri);
+            border-radius: 2rem;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: var(--color-pri);
+            border-radius: 2rem;
+        }
+    }
+}
+
+
+.fp-watermark {
+    display: none;
+}
+
+.fp-section {
+    // overflow-y: auto;
+    // max-height: 100vh;
+}
+
+#fp-nav {
+    @include max($res-mobile-max) {
+        display: none;
+    }
+
+    ul {
+        width: 2.4rem;
+        @include flex-col;
+        row-gap: 1.6rem;
+        align-items: center;
+
+        li {
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+
+            &:hover {
+                a {
+                    span {
+                        // margin: 0 !important;
+
+                        &.fp-sr-only {
+                            width: 4px !important;
+                            height: 4px !important;
+                        }
+                    }
+                }
+            }
+
+            a {
+                span:not(.fp-sr-only) {
+                    display: block;
+                    position: unset !important;
+                    transform: translate(0, 0) !important;
+                    width: 1.6rem !important;
+                    height: 1.6rem !important;
+                    border: 6px solid #C2C9D3;
+                    background: #C2C9D3 !important;
+                    @include transition(.3s, ease)
+                }
+
+                span {
+                    margin: 0 !important;
+                }
+
+                &.active {
+                    span {
+                        width: 2.4rem !important;
+                        height: 2.4rem !important;
+                        margin: 0;
+                        background: var(--white) !important;
+                        border-color: var(--color-pri);
+                    }
+                }
+            }
+        }
+    }
+}

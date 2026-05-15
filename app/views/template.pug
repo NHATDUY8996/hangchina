@@ -1,0 +1,66 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    +bannerHero("Dịch vụ","Khám phá các dịch vụ chuyên nghiệp của chúng tôi","bn-1.jpg")
+    br
+    br
+    .container
+        +headGroup("Lý do chọn Chính Ngạch Pro")
+        br
+        br
+        +headGroup("Lý do chọn Chính Ngạch Pro","head-center")
+            p.txt 
+                | Không chỉ là vận chuyển, Chính Ngạch Pro kiến tạo nền móng vững chắc cho sự tăng trưởng 
+                br
+                | của bạn thông qua 4 cam kết vàng về chất lượng dịch vụ.
+        br
+        br
+        +headGroup("Tin tức & kiến thức logistics","head-flex mb-48")
+            +tabFilter([
+                {txtTab: 'Kiến thức'}, 
+                {txtTab: 'Hướng dẫn'}, 
+                {txtTab: 'Cập nhật xu hướng'}, 
+            ])
+        br
+        br
+        +btn("btn-pri","xem thêm","link")
+        +btn("btn-sec","xem thêm","link")
+        br
+        br
+        +paginations(1,4)
+        br
+        br
+        +boxNavi()
+
+    section.sec-news-cate 
+        .news-cate.ss-pd-80
+            .container 
+                .news-cate-wrap 
+                    +headGroup("Tin tức & kiến thức logistics","head-flex mb-48")
+                        +tabFilter([
+                            {txtTab: 'Kiến thức'}, 
+                            {txtTab: 'Hướng dẫn'}, 
+                            {txtTab: 'Cập nhật xu hướng'}, 
+                        ])
+                    .news-cate-slider.swiper-rows-3
+                        +swiper("row rows-3")
+                            .swiper-slide.col
+                                +newsItem("news-1.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-2.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-3.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-2.jpg")
+                            .swiper-slide.col
+                                +newsItem("news-3.jpg")
+                        .swiper-act.mt-40
+                            .swiper-pagination 
+                            +goLink("Xem tất cả")
+    +secConctact()
+    +secPartner()

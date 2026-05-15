@@ -1,0 +1,287 @@
+.ft-wrap{
+    background-color: var(--color-pri);
+    --ctn: 153.6rem;
+
+}
+
+.ft-bot {
+    .reserved {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 2.6rem 0;
+        border-top: .1rem solid var(--white);
+        @include max($res-mobile-max) {
+            padding: 1.2rem 0;
+        }
+        @include max($mobile-max) {
+            flex-direction: column;
+        }
+
+        .txt {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        > img {
+            display: flex;
+            max-width: 12rem;
+            vertical-align: middle;
+        }
+    }
+}
+.ft-top{
+    padding: 4rem 0 2.8rem;
+}
+.ft-top-inner{
+    @include flex;
+    gap: 14rem;
+    justify-content: space-between;
+    align-items: center;
+    @include max(1500px){
+        gap: 6rem;
+    }
+    @include max(1300px){
+        gap: 3.2rem;
+        flex-direction: column;
+
+    }
+}
+.ft-top-head {
+    .custom-logo-link {
+        width: 24rem;
+        flex-shrink: 0;
+        @include max($res-mobile-max) {
+            width: 18rem;
+        }
+        @include max($mobile-max) {
+            width: 14rem;
+        }
+        img{
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    }
+
+    .ft-flex {
+        @include flex-col;
+        gap: 1.6rem;
+        align-items: center;
+    }
+}
+.ft-tool{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.6rem;
+    border-radius: 2.4rem;
+    padding: 2.4rem 2.4rem 4.8rem;
+    background: linear-gradient(0deg,#E63946 0%, #FF7B72 100%);
+    .tt{
+        font-size: 2.4rem;
+        font-weight: 600;
+        color: var(--white);
+        text-wrap: pretty;
+    }
+    .ft-tool-list{
+        justify-content: center;
+    }
+    &-list{
+        @include flex-wr;
+        gap: 1.6rem;
+    }
+    &-item{
+        transition: all 0.3s var(--cubic);
+        &:hover {
+            transform: translateY(-0.4rem);
+        }
+    }
+    &-link{
+        height: 6.4rem;
+        width: auto;
+        display: inline-block;
+        @include max(1199px) {
+            height: 4.8rem;
+        }
+        img{
+            width: auto;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+    }
+}
+.ft-menu {
+    padding: 3.2rem 2.4rem 4.8rem 4.8rem;
+    background-color: #0D1A2E;
+    border-radius: 2.4rem;
+    .ft-list {
+        justify-content: space-between;
+    }
+
+    .ft-col {
+        &:nth-child(1) {
+            width: calc(3 / 12 * 100%);
+            @include max($res-mobile-max) {
+                width: calc(4 / 12 * 100%);
+            }
+
+            @include max($res-tablet-md-max) {
+                width: 100%;
+            }
+        }
+        &:nth-child(2) {
+            width: calc(2 / 12 * 100%);
+            @include max($res-mobile-max) {
+                width: calc(3 / 12 * 100%);
+            }
+            @include max($res-tablet-md-max) {
+                width: 50%;
+            }
+        }
+        &:nth-child(3) {
+            width: calc(3 / 12 * 100%);
+            @include max($res-mobile-max) {
+                width: calc(4 / 12 * 100%);
+            }
+            @include max($res-tablet-md-max) {
+                width: 50%;
+            }
+        }
+        &:nth-child(4) {
+            width: 30rem;
+            max-width: 100%;
+            @include max($res-mobile-max) {
+                margin: 0 auto;
+            }
+        }
+    }
+}
+
+.content-info {
+    --spc: 1.6rem;
+    @include flex-col;
+    row-gap: var(--spc);
+    @include max($res-mobile-max) {
+        --spc: 1.2rem;
+    }
+
+    .tt {
+        @include fz-20;
+        font-weight: 600;
+        color: var(--white);
+    }
+
+    .menu-list {
+        @include flex-col;
+        row-gap: 1.2rem;
+
+        .menu-item {
+            display: inline-flex;
+            align-items: center;
+            &.current_page_item,
+            &.current-menu-item,
+            &.current_page_parent {
+                a {
+                    text-decoration: underline;
+                    font-weight: 600 !important;
+                }
+            }
+
+            > img {
+                @include item-shrink(2.4rem);
+                margin-right: 0.8rem;
+                filter: invert(100%) sepia(100%) grayscale(100%) brightness(200%);
+                @include max($res-mobile-max) {
+                    width: 2rem;
+                    height: 2rem;
+                }
+            }
+        }
+
+        a {
+            display: block;
+            position: relative;
+            width: fit-content;
+            @include transition(0.3s, ease);
+            color: var(--white);
+            @include hover {
+                text-decoration: underline;
+            }
+
+        }
+    }
+}
+
+.ft-ip {
+    --h: 4.8rem;
+    max-width: 72rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    @include max($res-mobile-max) {
+        --h: 4rem;
+    }
+    @include max($res-tablet-md-max) {
+        max-width: 100%;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    .fr-ip {
+        width: 72rem;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        padding: 0.8rem 0.8rem 0.8rem 2.4rem;
+        border-radius: 100rem;
+        border: 1px solid var(--gray);
+    }
+
+    input {
+        width: 100%;
+        padding-right: 1rem;
+    }
+
+    .btn {
+        @include max($mobile-max) {
+            width: var(--h);
+        }
+        i {
+            @include min($mobile-max) {
+                display: none;
+            }
+        }
+        .txt {
+            @include max($mobile-max) {
+                display: none;
+            }
+        }
+    }
+}
+
+.ft-map {
+    .map-block {
+        @include imgPd(160, 345);
+        border-radius: 1rem;
+
+        iframe,
+        img,
+        video {
+            @include imgCover;
+        }
+    }
+}
+
+.ft-fanpage {
+    .img {
+        @include imgPd(130, 345);
+        iframe,
+        img,
+        video {
+            @include imgCover;
+        }
+    }
+}

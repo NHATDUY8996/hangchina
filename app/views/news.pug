@@ -1,0 +1,107 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    +bannerHero("Tin thức","Cập nhật góc nhìn chuyên gia và các giải pháp tối ưu về vận tải, kho vận trong chuỗi cung ứng hiện đại.","bn-1.jpg")
+    section.sec-news 
+        .news.ss-pd-100 
+            .container 
+                .news-wr
+                    .news-row.row 
+                        .news-lf.col
+                            .news-bdy 
+                                .news-flex
+                                    each val in Array(12)
+                                        .news-flex-item
+                                            .news-item.news-item-sec
+                                                .wrap 
+                                                    .news-thumb 
+                                                        a.thumb-in(href="")
+                                                            +img("news-1.jpg") 
+                                                        a.link(href="") 
+                                                            span.txt Xem chi tiết
+                                                            span.icon 
+                                                                i.fa-solid.fa-arrow-right
+
+                                                    .news-content
+                                                        h3 
+                                                            a.news-tt(href="") Những cách tối ưu quy trình trình nhập hàng Trung Quốc hiệu quả
+                                                        p.desc Dịch vụ mua hàng trọn gói trên các nền tảng lớn như Taobao, 1688, Tmall, Alibaba... đảm bảo đúng mẫu mã và số lượng.
+
+                                                        .news-info 
+                                                            span.t-info.t-info-sec
+                                                                +img("info-ic-1.png")
+                                                                | 05/4/26
+                                                            span.t-info
+                                                                +img("info-ic-1.png")
+                                                                | Nhập hàng
+
+                                                        a.link(href="") 
+                                                            span.txt Xem chi tiết
+                                                            span.icon 
+                                                                i.fa-solid.fa-arrow-right
+
+                                +paginationv2()
+
+                        .news-rt.col
+                            .news-rt-inner 
+                                .newsdt-sub 
+                                    h3.tt Danh mục tin tức
+                                    ul.list 
+                                        li.item 
+                                            a(href="#") Nguồn hàng Trung Quốc giá rẻ cực kỳ 
+                                        li.item 
+                                            a(href="#") Xu hướng
+                                        li.item 
+                                            a(href="#") Logistic
+
+                                .news-rt-list 
+                                    h3.news-title Tin tức mới nhất
+                                    .news-ls
+                                        each val in Array(4)
+                                            .news-cl 
+                                                .news-item
+                                                    .wrap 
+                                                        .news-thumb 
+                                                            a.thumb-in(href="")
+                                                                +img("news-1.jpg") 
+                                                            a.link(href="") 
+                                                                span.txt Xem chi tiết
+                                                                span.icon 
+                                                                    i.fa-solid.fa-arrow-right
+
+                                                        .news-content
+                                                            h3 
+                                                                a.news-tt(href="") Những cách tối ưu quy trình trình nhập hàng Trung Quốc hiệu quả
+                                                            p.desc Dịch vụ mua hàng trọn gói trên các nền tảng lớn như Taobao, 1688, Tmall, Alibaba... đảm bảo đúng mẫu mã và số lượng.
+
+                                                            .news-info 
+                                                                span.t-info.t-info-sec
+                                                                    +img("info-ic-1.png")
+                                                                    | 05/4/26
+
+                                                            a.link(href="") 
+                                                                span.txt Xem chi tiết
+                                                                span.icon 
+                                                                    i.fa-solid.fa-arrow-right
+
+
+
+                                .newsdt-tag 
+                                    p.news-title Tags
+                                    .icon 
+                                        +img("tag.png")
+                                    ul.newsdt-tag-list 
+                                        li.newsdt-tag-item 
+                                            a.link(href="#") Chính sách
+                                        li.newsdt-tag-item 
+                                            a.link(href="#") Biểu phí
+                                        li.newsdt-tag-item 
+                                            a.link(href="#") Vận tải đường biển 
+                                        li.newsdt-tag-item 
+                                            a.link(href="#") Logistics
+

@@ -1,0 +1,696 @@
+//- image
+mixin img(name, classImg)
+    img(src="./assets/images/" + name, alt="" loading='lazy' class= classImg)
+
+//- button
+mixin btn(classCustom, text, link, iconImg, iconI ,attr)
+    if link
+        a.btn(class=classCustom href="")&attributes(attr)
+            span.txt= text 
+            if iconImg || iconI
+                .icon
+                    if(iconImg)
+                        +img(iconImg)
+                    if(iconI)
+                        i(class= iconI)
+    else
+        button.btn(class=classCustom)&attributes(attr)
+            span.txt= text 
+            if iconImg || iconI
+                .icon
+                    if(iconImg)
+                        +img(iconImg)
+                    if(iconI)
+                        i(class= iconI)
+
+//- rating
+mixin stars(classCustom)
+    .star(class=classCustom)
+        .star-list
+            .star-flex.star-empty
+                each arr in Array(5)
+                    +img("star.png")
+            .star-flex.star-filter(style='width: 80%;')
+                each arr in Array(5)
+                    +img("star.png")
+
+//- social
+mixin social(arrays, classCustom)
+    .social-block(class= classCustom) 
+        .social-list 
+            each arr in arrays 
+                a(href="").social-link
+                    +img(arr.socialLink)
+
+//- ví dụ
+
+//- +social([
+//-     {socialLink: 'social-1.png'}, 
+//-     {socialLink: 'social-2.png'}, 
+//-     {socialLink: 'social-3.png'}, 
+//-     {socialLink: 'social-4.png'}, 
+//- ])
+
+//- page number
+mixin paginations(currentPage, totalPages)
+    .pagi-block
+        ul.page-numbers
+            li
+                a.prev.page-numbers(href="")
+                    i.fa.fa-angle-left
+            each pageNum in Array.from({ length: totalPages }, (_, i) => i + 1)
+                li
+                    if pageNum === currentPage
+                        span.page-numbers.current= pageNum
+                    else
+                        a.page-numbers(href="")= pageNum
+            li
+                a.next.page-numbers(href="")
+                    i.fa.fa-angle-right
+
+//- breadcrumbs
+mixin breadcrumbs(items, aos, classCustom)
+    .breadcrumb-block(data-aos= aos)
+        .breadcrumb-list
+            each item, index in items
+                li.breadcrumb-item
+                    a(href='').breadcrumb-link= item.label
+
+//- ví dụ
+    +breadcrumbs([
+        {label: "Trang chủ" },
+        {label: "Mua acc random" }
+    ])
+//- 
+
+//- swiper navigation
+mixin boxNavi(classCustom)
+    .box-navi(class= classCustom) 
+        .btn-navi.prev
+            span.ic
+                i.fa-solid.fa-arrow-left
+        .btn-navi.next
+            span.ic
+                i.fa-solid.fa-arrow-right
+
+//-  section 
+mixin headGroup(title ,classCustom)
+    .head-gr.add-class(class= classCustom)
+        .head-gr-wrap
+            if stt
+                span.stt!= stt
+            if title
+                h2.title-36.text-scale.fw-6( data-spl)!= title
+            block
+//- countdown
+mixin countDown(dataTime)
+    .box-count-down
+        p.label Ưu đãi kết thúc sau 
+        .box-num 
+            .num-list.countDown(data-time= dataTime)
+                .num-item
+                    .in
+                        p.num.days 0
+                        span.txt Ngày
+                .num-item
+                    .in
+                        p.num.hours 0
+                        span.txt Giờ
+                .num-item
+                    .in
+                        p.num.minutes 0
+                        span.txt Phút
+                .num-item
+                    .in
+                        p.num.seconds 0
+                        span.txt Giây
+
+//- +countDown('13/07/2001')
+
+//- popup
+mixin popup(classCustom, dataPopupId)
+    .popup(class=classCustom, data-popup-id=dataPopupId)
+        .popup-overlay
+        .popup-main
+            .popup-close 
+                i.fa-solid.fa-xmark
+            .popup-main-wrapper
+                .popup-over
+                    .popup-wrapper
+                        block
+
+//- tab filter
+mixin tabFilter(arrays, classCustom)
+    .tab-wrap-block(class= classCustom)
+        .tab-wrap.tabSlideJs.areaScrollJs
+            .tab-list 
+                each arr in arrays 
+                    .tab-item.tab-slide-item.tabBtn
+                        span.txt= arr.txtTab
+//- ví dụ
+//- +tabFilter([
+//-     {txtTab: 'Demo'}, 
+//-     {txtTab: 'Demo'}, 
+//-     {txtTab: 'Demo'}, 
+//-     {txtTab: 'Demo'}, 
+//- ])
+
+
+//- swiper
+mixin swiper(classCustom)
+    .swiper(class= classCustom)
+        .swiper-wrapper 
+            block
+
+//- splide
+mixin splide(classCustom, dir)
+    .splide(class= classCustom,data-splide= dir)
+        .splide__track 
+            .splide__list
+                block
+
+//- collapse
+mixin collapseSec(arrays, classCustom)
+    .cl-block.collapseBlock(class= classCustom)
+        .cl-list
+            each arr in arrays
+                .cl-item.collapseItem
+                    .cl-head.collapseHead
+                        h3.cl-title= arr.title 
+                        span.icon 
+                            +img("angle-down-2.png")
+                    .cl-body.collapseBody
+                        p.txt= arr.content
+//- ví dụ
+//- +collapseSec([
+//-     {
+//-         title: "",
+//-         content: "",
+//-     },
+//-     {
+//-         title: "",
+//-         content: "",
+//-     },
+//-     {
+//-         title: "",
+//-         content: "",
+//-     },
+//- ])
+
+//- navbar menu
+
+-
+    var menuItems = [
+        {
+            title: 'Trang chủ',
+            icon: '',
+            link: '',
+        },
+        {
+            title: 'Dịch vụ',
+            icon: '',
+            link: '',
+            children: [
+                {
+                    title: 'Dịch vụ 1',
+                    icon: '',
+                    link: ''
+                },
+                {
+                    title: 'Dịch vụ 2',
+                    icon: '',
+                    link: ''
+                },
+                {
+                    title: 'Dịch vụ 3',
+                    icon: '',
+                    link: ''
+                },
+                {
+                    title: 'Dịch vụ 3',
+                    icon: '',
+                    link: ''
+                },
+
+            ]
+        },
+        {
+            title: 'Giới thiệu',
+            icon: '',
+            link: '',
+        },
+
+        {
+            title: 'Biểu phí',
+            icon: '',
+            link: '',
+        },
+        {
+            title: 'Chính sách',
+            icon: '',
+            link: '',
+        },
+        {
+            title: 'Hướng dẫn',
+            icon: '',
+            link: '',
+        },
+        {
+            title: 'Tin tức',
+            icon: '',
+            link: '',
+        },
+        {
+            title: 'Liên hệ',
+            icon: '',
+            link: '',
+        },
+    ]
+
+mixin renderMenu(items)
+    ul.menu-list
+        each item in items
+            li.menu-item(class=item.children && item.children.length ? 'dropdown' : '')
+                if item.icon
+                    +img(item.icon)
+                a.menu-link(href=item.link)= item.title
+                if item.children && item.children.length
+                    +renderMenu(item.children)
+                if item.mega
+                    .megas
+                        .megas-list.row
+                            each megaItem in item.mega
+                                div.megas-item.col
+                                    p.tt= megaItem.title
+                                    ul.menu-list.row
+                                        each menuItem in megaItem.items
+                                            li.menu-item.col  
+                                                a(href="").menu-link= menuItem 
+
+mixin bannerHero(title, subtitle, image, classCustom)
+    section.sec-bn-hero(class= classCustom)
+        .bn-hero.relative
+            .bg-ab
+                +img(image)
+                +img(image,"bn-mb")
+            .container 
+                .bn-hero-wrap 
+                    h2.title-bn.title-48.fw-7(data-aos="zoom-in")!= title
+                    if subtitle
+                        p.subtitle-bn(data-aos="zoom-in")!= subtitle
+                    +breadcrumbs([
+                        {label: "Trang chủ" },
+                        {label: title}
+                    ],"fade-right")
+
+mixin secPartner(classCustom)
+    section.sec-partner.sec-hidden
+        .partner-slider.autoSplide
+            +splide 
+                each arr,i in Array(6)
+                    .splide__slide 
+                        .parner-img 
+                            +img(`partner-${i+1}.png`)
+
+mixin formCt(aos,classCustom)
+    .form-block(data-aos="fade-up")
+        p.tt.title-32.fw-6.t-center Liên hệ với chúng tôi !
+        .form-group.row
+            .group.imp.col 
+                .label-group Họ tên:
+                .fr-input
+                    input(type="text" placeholder="Nhập họ tên của bạn")
+            .group.imp.col
+                .label-group Email:
+                .fr-input
+                    input(type="text" placeholder="Nhập email")
+            .group.imp.col
+                .label-group Số điện thoại:
+                .fr-input
+                    input(type="number" placeholder="+84")
+            .group.imp.col
+                .label-group Dịch vụ cần tư vấn
+                select.re-select-main
+                    option(value="ser1") Vận chuyển hàng Trung Quốc
+                    option(value="ser2") Nhập hàng Trung Quốc
+                    option(value="ser3") Tìm hàng Trung Quốc
+            .group.col 
+                .label-group Ghi chú
+                .fr-textarea
+                    textarea(t placeholder="Nhập ghi chú")
+            .group.col 
+                +btn("btn-pri mt-12","Gửi ngay")
+
+mixin secConctact(classCustom)
+    section.sec-ct-us
+        .ct-us.ss-pd-100.relative
+            //- .bg-ab.ukyoJs
+            //-     +img("bg-ct.jpg")
+            .container 
+                .ct-us-wrap.relative
+                    .row 
+                        .col-lf.col.col-lg-6
+                            .ct-us-desc 
+                                .head
+                                    h2.tt.title-36.fw-6 Đừng bỏ lỡ! Bắt đầu
+                                        br
+                                        span.tt-sec Đặt hàng ngay
+                                        |  hôm nay!
+                                    p.txt Tận hưởng dịch vụ đặt hàng nhanh chóng, an toàn và chi phí tối ưu chỉ 
+                                        strong 1% giá trị đơn hàng.
+                                        |  Đăng ký ngay để trải nghiệm sự khác biệt!
+
+                                .ctinfo-item 
+                                    ul.list 
+                                        li.item 
+                                            span.ic 
+                                                +img("i-9.png")
+                                            span.txt 
+                                                strong Kho Hà Nội: 
+                                                a.link(href="")   117-119 Bằng Liệt, Hoàng Mai, Hà Nội
+                                        li.item 
+                                            span.ic 
+                                                +img("i-9.png")
+                                            span.txt 
+                                                strong Kho Hồ Chí Minh:
+                                                a.link(href="")   Số 6, Đường B3, Tây Thạnh, Tân Phú, Thành Phố Hồ Chí Minh
+                                        li.item 
+                                            span.ic 
+                                                +img("i-9.png")
+                                            span.txt 
+                                                strong Kho Trung Quốc:
+                                                a.link(href="")    广西壮族自治区 崇左市 凭祥市 凭祥镇 皇龙居7栋17号
+
+                                        li.item
+                                            span.ic 
+                                                +img("i-10.png")
+                                            span.txt 
+                                                strong Email:
+                                                a.link(href="mailto:hangchina.cskh@gmail.com")  hangchina.cskh@gmail.com
+                                        li.item 
+                                            span.ic 
+                                                +img("i-8.png")
+                                            span.txt 
+                                                strong Hotline: 
+                                                a.link(href="tel:0963267124") 0963 267 124
+
+                                .inner 
+                                    .ft-tool-list 
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-5.png")
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-6.png")
+
+                                .inner 
+                                    h3.tt.title-24.fw-6.mb-16 Cài đặt công cụ đặt hàng
+                                    .ft-tool-list 
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-7.png")
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-8.png")
+
+
+                            //- .ct-decor.add-class
+                            //-     .decor-truck 
+                            //-         .in 
+                            //-             +img("truck.png")
+                            //-     .decor-boxes.bounce-in-left
+                            //-         .in 
+                            //-             +img("boxes2.png")
+                        .col-rt.col.col-lg-6
+                            +formCt()
+
+mixin goLink(text, classCustom)
+    a.go-link(href="" class= classCustom)
+        span.txt!= text 
+        i.fa-solid.fa-arrow-right 
+
+mixin newsItem(thumb,classCustom)
+    .news-item 
+        .wrap 
+            .news-thumb 
+                a.thumb-in(href="")
+                    +img(thumb) 
+                a.link(href="") 
+                    span.txt Xem chi tiết
+                    span.icon 
+                        i.fa-solid.fa-arrow-right
+
+            .news-content
+                h3 
+                    a.news-tt(href="") Những cách tối ưu quy trình trình nhập hàng Trung Quốc hiệu quả
+                p.desc Dịch vụ mua hàng trọn gói trên các nền tảng lớn như Taobao, 1688, Tmall, Alibaba... đảm bảo đúng mẫu mã và số lượng.
+
+                .news-info 
+                    span.t-info.t-info-sec
+                        | 05/4/26
+                    span.t-info
+                        | Nhập hàng
+                a.link(href="") 
+                    span.txt Xem chi tiết
+                    span.icon 
+                        i.fa-solid.fa-arrow-right
+
+mixin secFeatures()
+    section.sec-features-us.sec-hidden
+        .features-us 
+            .container 
+                .row 
+                    -
+                        var arrays = [
+                            {
+                                icon: "val-1.png",
+                                content: "3–5 ngày hàng về ổn định"
+                            },
+                            {
+                                icon: "val-2.png",
+                                content: "Kinh nghiệm vận hành thực tế"
+                            },
+                            {
+                                icon: "val-3.png",
+                                content: "Theo dõi đơn hàng minh bạch"
+                            },
+                            {
+                                icon: "val-4.png",
+                                content: "Tư vấn & xử lý 24/7"
+                            },
+                            {
+                                icon: "val-5.png",
+                                content: "Chính ngạch đầy đủ chứng từ"
+                            },
+                            {
+                                icon: "val-6.png",
+                                content: "Chi phí tối ưu cho doanh nghiệp"
+                            },
+                        ];
+                    each arr in arrays
+                        .col
+                            .item 
+                                +img(arr.icon)
+                                p.txt!=arr.content
+
+mixin serItem(thumb, title, classCustom)
+    .ser-item 
+        .wrap 
+            .ser-thumb 
+                a.thumb-in(href="")
+                    +img(thumb)
+            h3
+                a.ser-tt(href="")= title 
+mixin whyItem(icon, title, content, classCustom)
+    .why-item(class= classCustom)
+        .in 
+            .icon 
+                +img(icon)
+            .content 
+                h3.tt= title 
+                p.txt= content
+mixin sectionReview(classCustom)
+    section.sec-cus-rvw(class= classCustom)
+        .cus-rvw.ss-pd-100
+            .container 
+                .cus-rvw-wrap 
+                    +headGroup("Khách hàng nói về chúng tôi","head-center mb-60")
+                        p.txt Với mục tiêu trở thành nhà cung cấp dịch vụ thương mại tốt nhất Việt Nam. 
+                            br
+                            | Bích China luôn chủ động lắng nghe chia sẻ những ý kiến phản hồi từ khách hàng.
+                            br
+                            | Tạo dựng thương hiệu bằng uy tín và niềm tin với đối tác cùng triết lý kinh doanh
+                    .cus-rvw-row 
+                        .cus-rvw-col.col-lf
+                            .col-lf-wrap 
+                                .cus-rvw-swiper
+                                    +swiper()
+                                        each val in Array(3)
+                                            .swiper-slide 
+                                                .cus-rvw-img 
+                                                    .inner 
+                                                        +img("cus-rvw-img.jpg")
+
+                        .cus-rvw-col.col-rt
+                            .col-rt-wrap 
+                                .cus-rvw-slider.rvw-swiper 
+                                    +swiper()
+                                        each arr in Array(3)
+                                            .swiper-slide
+                                                .cus-rvw-box 
+                                                    .cus-rvw-info 
+                                                        .desc
+                                                            +stars()
+                                                            p.cus-rvw-content Trước đây bên mình khá khó kiểm soát chi phí và tiến độ khi nhập hàng. Sau khi làm việc với CNP, mọi thứ rõ ràng hơn, dễ theo dõi và chủ động hơn trong kế hoạch kinh doanh.
+                                                        .cus-rvw-author 
+                                                            .cus-rvw-name 
+                                                                p.name.t-20.fw-6 Ông Nguyễn Văn Nam
+                                                                span.sub.t-20.fw-6 Nội Thất Nam Phát
+                                                                span.sub.t-16.fw-3 2 tháng trước
+                                    .cus-rvw-gr
+                                        +boxNavi("")
+                                        .swiper-pagination
+
+mixin sectionBenefit(classCustom)
+    section.sec-bnf-us 
+        .bnf-us.relative
+            .container 
+                .bnf-us-wrap 
+                    +headGroup("Đơn vị vận chuyển hàng Trung - Việt </br> chính ngạch chuyên nghiệp","head-center")
+                        p.txt 
+                            | Với hơn 10+ năm kinh nghiệm hoạt động trong lĩnh vực order – vận chuyển hàng hóa 
+                            br
+                            | Trung Quốc, Nhập Hàng Trung luôn theo đuổi tiêu chí “Chuyên nghiệp – An toàn – Tốc 
+                            br
+                            | độ – Tối ưu chí phí” mang đến cho khách hàng chất lượng dịch vụ tốt nhất thị trường.
+                    .bnf-list 
+                        .row 
+                            -
+                                var arrays = [
+                                    {
+                                        icon: "bnf-1.png",
+                                        title: "Minh bạch chi phí",
+                                        content: "Báo giá trọn gói, không chi phí phát sinh.",
+                                    },
+                                    {
+                                        icon: "bnf-2.png",
+                                        title: "Vận chuyển nhanh 2-4 ngày",
+                                        content: "Giao hàng thần tốc, cập nhật liên tục.",
+                                    },
+                                    {
+                                        icon: "bnf-3.png",
+                                        title: "An toàn hàng hóa",
+                                        content: "Quy trình chuẩn, bảo đảm hàng nguyên vẹn.",
+                                    },
+                                    {
+                                        icon: "bnf-4.png",
+                                        title: "Hỗ trợ kịp thời 24/7",
+                                        content: "Phản hồi tức thì, giải quyết mọi vấn đề.",
+                                    },
+                                    {
+                                        icon: "bnf-5.png",
+                                        title: "Pháp lý & hóa đơn đầy đủ",
+                                        content: "Cung cấp hóa đơn VAT, pháp lý minh bạch.",
+                                    },
+                                    {
+                                        icon: "bnf-6.png",
+                                        title: "Chính sách bồi thường 100%",
+                                        content: "Cam kết bồi thường 100% giá trị đơn hàng.",
+                                    },
+                                ];
+                            each arr,i in arrays
+                                .col.col-sm-6(data-aos="zoom-out" data-aos-duration="800" data-aos-delay=`${100 * i}`)
+                                    +bnfItem(arr.icon, arr.title, arr.content)
+            .bg-ab.ukyoJs
+                +img("bg-bnf.jpg")
+
+mixin bnfItem(icon, title, content, clasCustom)
+    .bnf-item 
+        .in 
+            .icon
+                +img(icon)
+            .content 
+                h3.tt.fw-6.t-18.cl-pri!= title 
+                p.txt!= content
+
+mixin sectionProcess(classCustom)
+    section.sec-process.sec-hidden(class= classCustom)
+        .process
+            .container 
+                .process-wrap 
+                    +headGroup("Quy trình nhập hàng","head-center mb-48")
+                        p.txt 
+                            | Đảm bảo hàng hóa được vận chuyển từ Trung Quốc về Việt Nam nhanh 
+                            br
+                            | chóng, an toàn với cước phí tối ưu. Hỗ trợ đa dạng hình thức vận chuyển, 
+                            br
+                            | theo dõi lộ trình đơn hàng minh bạch, cam kết giao đúng hẹn.
+                    .process-list(data-aos="fade-up")
+                        .process-item
+                            .icon 
+                                span.txt 01
+                            .content 
+                                h3.tt.fw-6.t-20 Đăng ký
+                                    br
+                                    | tài khoản
+                        .process-item
+                            .icon 
+                                span.txt 02
+                            .content 
+                                h3.tt.fw-6.t-20 Cài đặt công cụ
+                                    br
+                                    | mua hàng
+                        .process-item
+                            .icon 
+                                span.txt 03
+                            .content 
+                                h3.tt.fw-6.t-20 Chọn và thêm vào
+                                    br
+                                    | giỏ hàng
+                        .process-item
+                            .icon 
+                                span.txt 04
+                            .content 
+                                h3.tt.fw-6.t-20 Gửi đơn
+                                    br
+                                    | đặt hàng
+                        .process-item
+                            .icon 
+                                span.txt 05
+                            .content 
+                                h3.tt.fw-6.t-20 Đặt cọc 
+                                    br
+                                    | đơn hàng
+                        .process-item
+                            .icon 
+                                span.txt 06
+                            .content 
+                                h3.tt.fw-6.t-20 Nhận hàng 
+                                    br
+                                    | & thanh toán
+
+                    .process-img 
+                        .inner(data-aos="zoom-in")
+                            +img("processd.png")
+
+mixin paginationv2(classCustom)
+    .pagi-pri(class= classCustom)
+        .pagination
+            .pagination-mona
+                ul.page-numbers
+                    li
+                        a.page-numbers.prev(href="")
+                            i.fa-regular.fa-chevron-left
+                    li
+                        a.page-numbers.current(href="") 1
+                    li
+                        a.page-numbers(href="") 2
+                    li
+                        a.page-numbers.dot= '...'
+                    li
+                        a.page-numbers(href="") 4
+                    li
+                        a.page-numbers(href="") 5
+                    li
+                        a.page-numbers.next(href="")
+                            i.fa-regular.fa-chevron-right

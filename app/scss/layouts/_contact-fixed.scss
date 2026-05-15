@@ -1,0 +1,30 @@
+.bar-fixed {
+    --size: 3.2rem;
+    @include flex-col;
+    align-items: center;
+    justify-content: center;
+    row-gap: 0.8rem;
+    position: fixed;
+    z-index: 10;
+    bottom: 5rem;
+    right: 2rem;
+    @include transition(0.4s, ease);
+
+    .bar-fixed-list {
+        @include flex-col;
+        align-items: center;
+        justify-content: center;
+        row-gap: 0.8rem;
+    }
+
+    .bar-fixed-item {
+        @include item-shrink(var(--size));
+        animation: ring-ring 1.4s linear infinite;
+    }
+
+    &.active {
+        transform: translate(0%, -50%);
+        opacity: 1;
+        visibility: visible;
+    }
+}

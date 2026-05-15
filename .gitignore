@@ -1,0 +1,8 @@
+node_modules
+wp-content
+template
+# app
+.vscode
+file.md
+# gulpfile.js
+readme.md

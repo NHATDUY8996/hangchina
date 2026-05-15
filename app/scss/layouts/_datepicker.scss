@@ -1,0 +1,43 @@
+.daterangepicker {
+    &.show-calendar {
+        .drp-buttons {
+            display: flex;
+            justify-content: space-between;
+
+            .btn {
+                @include transition(.2s, ease);
+                border-radius: var(--rds-4);
+
+                &:hover {
+                    background-color: var(--color-pri);
+                    color: var(--white);
+                }
+            }
+        }
+    }
+
+    td {
+        @include transition(.2s, ease);
+
+
+        &.active {
+            background-color: var(--color-pri);
+            border-color: transparent;
+            color: #fff;
+
+            &:hover {
+                background-color: var(--color-pri);
+                border-color: transparent;
+                color: #fff;
+            }
+        }
+
+        &.available {
+            &:hover {
+                background-color: var(--color-pri);
+                border-color: transparent;
+                color: #fff;
+            }
+        }
+    }
+}

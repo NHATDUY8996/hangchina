@@ -1,0 +1,71 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    +bannerHero("Liên hệ",
+    "Liên hệ ngay để được báo giá và tư vấn giải pháp vận tải chuyên nghiệp. Chúng tôi luôn sẵn sàng hỗ trợ bạn.",
+    "bn-1.jpg")
+    section.sec-ctinfo
+        .ctinfo.ss-pd-100 
+            .ctinfo-wr 
+                .container 
+                    .ctinfo-bdy.mb-96
+                        .ctinfo-row.row 
+                            .ctinfo-col.col.col-6
+                                .ctinfo-desc 
+                                    .ctinfo-head 
+                                        h2.ctinfo-tt
+                                            span.tt-sec Bích China Logistic
+                                            br
+                                            | luôn sẵn sàng hỗ trợ bạn
+                                        p.txt Trân trọng ghi nhận tất cả các góp ý của Quý khách đến Bích China Logistic. Vui lòng điên thông tin liên hệ vào form bên cạnh. Chúng tôi sẽ liên hệ lại Quý khách trong thời gian sớm nhất.
+                                    .ctinfo-list 
+                                        .ctinfo-item 
+                                            h3.tt Công ty TM&DV Bích China Logistic
+                                            ul.list 
+                                                li.item 
+                                                    span.ic 
+                                                        +img("i-9.png")
+                                                    span.txt 
+                                                        strong Kho Hà Nội: 
+                                                        a.link(href="")   117-119 Bằng Liệt, Hoàng Mai, Hà Nội
+                                                li.item 
+                                                    span.ic 
+                                                        +img("i-9.png")
+                                                    span.txt 
+                                                        strong Kho Hồ Chí Minh:
+                                                        a.link(href="")   Số 6, Đường B3, Tây Thạnh, Tân Phú, Thành Phố Hồ Chí Minh
+                                                li.item 
+                                                    span.ic 
+                                                        +img("i-9.png")
+                                                    span.txt 
+                                                        strong Kho Trung Quốc:
+                                                        a.link(href="")    广西壮族自治区 崇左市 凭祥市 凭祥镇 皇龙居7栋17号
+
+                                                li.item
+                                                    span.ic 
+                                                        +img("i-10.png")
+                                                    span.txt 
+                                                        strong Email:
+                                                        a.link(href="mailto:hangchina.cskh@gmail.com")  hangchina.cskh@gmail.com
+                                                li.item 
+                                                    span.ic 
+                                                        +img("i-8.png")
+                                                    span.txt 
+                                                        strong Hotline: 
+                                                        a.link(href="tel:0963267124") 0963 267 124
+
+                                    .ft-tool-list 
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-3.png")
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-4.png")
+
+                            .ctinfo-col.col.col-6
+                                +formCt()

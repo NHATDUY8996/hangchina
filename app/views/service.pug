@@ -1,0 +1,175 @@
+extends layout/layout
+block vars
+    -title = 'NamePage'
+    -mainClass = 'page-template'
+    -bodyClass = ''
+    -hdClass = ''
+
+block container
+    +bannerHero("Dịch vụ","Giải pháp vận tải toàn diện: An toàn – Đúng hạn – Hiệu quả. Kết nối giao thương nội địa và quốc tế chuyên nghiệp.","bn-2.jpg")
+    section.sec-serhot
+        .serhot
+            .container 
+                .serhot-wrap 
+                    +headGroup("Các Dịch vụ nổi bật tại <br> Bích China Logistic","head-center mb-48")
+                        p.desc Chúng tôi cung cấp giải pháp trọn gói từ khâu tìm kiếm
+                            br
+                            |  nguồn hàng đến khi hàng tới tay bạn:
+                .serhot-slider 
+                    .swiper 
+                        .swiper-wrapper 
+                            each arr in Array(5)
+                                .swiper-slide 
+                                    .serhot-item 
+                                        .serhot-img 
+                                            a.inner(href="")  
+                                                +img("serhot-1.jpg")
+                                        .serhot-desc
+                                            h3.tt
+                                                a.link Đặt hàng TMĐT Trung Quốc
+                                            p.text Chúng tôi cung cấp giải pháp trọn gói từ khâu tìm kiếm nguồn hàng đến khi hàng tới tay bạn:
+                                            +btn("btn-sec btn-icon","Xem chi tiết","","","fa-solid fa-arrow-right")
+
+                    .swiper-pagination
+
+    +secFeatures()
+
+    section.sec-orderse
+        .orderse.add-class
+            .container 
+                .orderse-wrap 
+                    +headGroup("Đặt hàng Trung Quốc trên các <br> trang TMĐT","head-center mb-48")
+                    .orderse-bdy 
+                        .orderse-row.row 
+                            .orderse-col.col.col-6
+                                .orderse-img(data-aos="fade-right")
+                                    .inner
+                                        +img("laptop.png")
+
+                            .orderse-col.col.col-6
+                                .orderse-grid 
+                                    .orderse-item(data-aos="zoom-in") 
+                                        .icon 
+                                            +img("orderse-1.png")
+                                        .desc
+                                            p.text Đặt hàng 1688
+                                            +btn("btn-pri","Xem chi tiết","","","")
+                                    .orderse-item(data-aos="zoom-in") 
+                                        .icon 
+                                            +img("orderse-2.png")
+                                        .desc
+                                            p.text Đặt hàng Taobao
+                                            +btn("btn-pri","Xem chi tiết","","","")
+                                    .orderse-item(data-aos="zoom-in") 
+                                        .icon 
+                                            +img("orderse-3.png")
+                                        .desc
+                                            p.text Đặt hàng Alibaba
+                                            +btn("btn-pri","Xem chi tiết","","","")
+                                    .orderse-item(data-aos="zoom-in") 
+                                        .icon 
+                                            +img("orderse-4.png")
+                                        .desc
+                                            p.text Đặt hàng Xianyu
+                                            +btn("btn-pri","Xem chi tiết","","","")
+                                    .orderse-item(data-aos="zoom-in") 
+                                        .icon 
+                                            +img("orderse-5.png")
+                                        .desc
+                                            p.text Đặt hàng Pindoudou
+                                            +btn("btn-pri","Xem chi tiết","","","")
+                                    .orderse-item(data-aos="zoom-in") 
+                                        .icon 
+                                            +img("orderse-6.png")
+                                        .desc
+                                            p.text Đặt hàng Tmall
+                                            +btn("btn-pri","Xem chi tiết","","","")
+
+    +sectionProcess()
+
+    section.sec-why-choose
+        .why-choose.ss-pd-100
+            .why-choose-bg 
+                +img("why-choose-bg.png")
+            .container 
+                .why-choose-wrap 
+                    +headGroup('Lý do chọn <span class="cl-sec">Bích China Logistic</span>',"head-center cl-white mb-60")
+                        p.txt 
+                            | Không chỉ là vận chuyển, Bích China Logistic kiến tạo nền móng vững chắc cho sự tăng 
+                            br
+                            | trưởng của bạn thông qua 4 cam kết vàng về chất lượng dịch vụ.
+                    .why-choose-list 
+                        .row 
+                            -
+                                var arrays = [
+                                    {
+                                        icon :"why-1.png",
+                                        title: "Minh bạch chi phí",
+                                        content: "Công khai mọi khoản thuế phí ngay từ đầu. Cam kết báo giá chính xác, tuyệt đối không phát sinh chi phí ẩn trong suốt quá trình hợp tác.",
+                                    },
+                                    {
+                                        icon :"why-2.png",
+                                        title: "An toàn hàng hóa",
+                                        content: "Quy trình gia cố, đóng gói nghiêm ngặt theo tiêu chuẩn quốc tế. Đảm bảo hàng hóa luôn an toàn, nguyên vẹn và chuyên nghiệp khi đến tay khách hàng.",
+                                    },
+                                    {
+                                        icon :"why-3.png",
+                                        title: "Tốc độ giao hàng",
+                                        content: "Vận chuyển chính ngạch thần tốc chỉ 3-5 ngày. Hệ thống Tracking thông minh giúp khách hàng chủ động theo dõi lộ trình đơn hàng theo thời gian thực.",
+                                    },
+                                    {
+                                        icon :"why-4.png",
+                                        title: "Pháp lý & Hóa đơn đầy đủ",
+                                        content: "Cam kết nhập khẩu 100% chính ngạch, cung cấp đầy đủ hóa đơn VAT và tờ khai hải quan. Bảo vệ doanh nghiệp an toàn trước mọi rủi ro pháp lý.",
+                                    },
+                                ];
+                            each arr in arrays
+                                .col.col-sm-6(data-aos="flip-down")
+                                    +whyItem(arr.icon, arr.title, arr.content)
+
+    section.sec-faqs.sec-hidden
+        .faqs
+            .container 
+                .faqs-wrap 
+                    .row 
+                        .col-lf.col.col-lg-5
+                            +headGroup("CÂU HỎI THƯỜNG GẶP","mb-48")
+                            .faqs-img(data-aos="fade-right")
+                                .img
+                                    +img("faqs-img.png")
+                        .col-rt.col.col-lg-7 
+                            .faqs-cl(data-aos="fade-up")
+                                +collapseSec([
+                                    {
+                                        title: "Hàng order là gì?",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                    {
+                                        title: "Làm thế nào để đặt hàng từ các website Trung Quốc",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                    {
+                                        title: "Không biết tiếng có tìm được hàng không?",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                    {
+                                        title: "Lựa chọn nhà cung cấp uy tín như nào?",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                    {
+                                        title: "Thời gian vận chuyển về đến Việt Nam hết bao lâu?",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                    {
+                                        title: "Các bước giao dịch khi nhập hàng thế nào?",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                    {
+                                        title: "Các bước giao dịch khi nhập hàng thế nào?",
+                                        content: "Để đặt hàng từ các website của Trung Quốc đầu tiên bạn cần đăng ký tài khoản trên website nhapsichina.vn, rồi tìm kiếm nguồn hàng, lựa chọn sản phẩm và đặt hàng.",
+                                    },
+                                ])
+
+    +sectionReview()
+
+    +secConctact()

@@ -102,7 +102,21 @@
             }
         }
     }
-
+    &-linear{
+        background: linear-gradient(90deg, #E63946, #FF7B72);
+        border: none;
+        &::after{
+            background-color: #fff;
+        }
+        .txt{
+            color: #fff;
+        }
+         @include hover() {
+            .txt {
+                color: #e52e71;
+            }
+         }
+    }
     &.btn-icon {
         gap: 0.5rem;
         .icon {

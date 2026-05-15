@@ -6,7 +6,65 @@ block vars
     -hdClass = ''
 
 block container
-    +bannerHero("Giới thiệu","Chúng tôi cung cấp các giải pháp vận tải uy tín và hiệu quả, đáp ứng trọn vẹn mọi nhu cầu vận chuyển của khách hàng.","bn-2.jpg")
+    section.sec-bnh 
+        .bnh
+            .container
+                .bnh-wr 
+                    .bnh-row.row 
+                        .bnh-col.col 
+                            .bnh-desc 
+                                +headGroup("Hệ thống <span class=\"cl-sec\"> nhập hàng Trung Quốc </span> chuyên nghiệp","")
+
+                                .bnh-gr
+                                    span.txt Cài đặt công cụ đặt hàng
+                                    .ft-tool-list 
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-7.png")
+                                        .ft-tool-item 
+                                            a.ft-tool-link(href="")
+                                                +img("tool-8.png")
+
+
+    section.sec-infoh
+        .infoh
+            .container 
+                .infoh-wrap 
+                    .infoh-row.row 
+                        .infoh-col.col.col-6
+                            .infoh-desc
+                                +headGroup("<span class=\"cl-sec\">Đặt hàng Trung Quốc đơn giản </span> <br> đa dạng sản phẩm, ngành hàng")
+                                    p.desc(data-aos="fade-up" data-aos-delay="100") Đảm bảo hàng hóa được vận chuyển từ Trung Quốc về Việt Nam nhanh chóng, an toàn với cước phí tối ưu. Hỗ trợ đa dạng hình thức vận chuyển, theo dõi lộ trình đơn hàng minh bạch, cam kết giao đúng hẹn.
+
+                                .infoh-list(data-aos="fade-up" data-aos-delay="300")
+                                    .infoh-item 
+                                        .ic 
+                                            +img("infoh-ic-1.png")
+                                        .desc 
+                                            p.tt.t-20.fw-6.cl-sec Vận chuyển đa phương thức
+                                            p.text Linh hoạt với nhiều tuyến vận chuyển: đường bộ, đường biển, đường hàng không, đáp ứng mọi nhu cầu của khách hàng.
+                                    .infoh-item
+                                        .ic 
+                                            +img("infoh-ic-2.png")
+                                        .desc 
+                                            p.tt.t-20.fw-6.cl-sec Tư vấn thủ tục hải quan
+                                            p.text Hỗ trợ khai báo hải quan, đảm bảo thông quan nhanh chóng, hạn chế tối đa các rủi ro về pháp lý và chi phí phát sinh.
+                                    .infoh-item
+                                        .ic 
+                                            +img("infoh-ic-3.png")
+                                        .desc 
+                                            p.tt.t-20.fw-6.cl-sec Kho vận & Ký gửi hàng hóa
+                                            p.text Cung cấp dịch vụ lưu kho an toàn, nhận ký gửi hàng hóa với quy trình bảo quản chuyên nghiệp, giúp hàng hóa luôn nguyên vẹn.
+
+                                .infoh-gr(data-aos="fade-up" data-aos-delay="500") 
+                                    +btn("btn-linear","Tạo đơn hàng đầu tiên","","","")
+                                    +btn("btn-sec","Xem bảng giá dịch vụ","","","")
+
+                        .infoh-col.col.col-6
+                            .infoh-img(data-aos="zoom-in")
+                                .inner
+                                    +img("infoh.png")
+
 
     section.sec-serhot
         .serhot

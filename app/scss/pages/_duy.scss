@@ -4,6 +4,7 @@
     --dist40: 4rem;
     --dist32: 3.2rem;
     --dist24: 2.4rem;
+    --dist20: 2rem;
     --linear-text-1: linear-gradient(160deg, #2A3D77 0%, #02081E 100%);
     --filter-white: brightness(0) saturate(100%) invert(100%) sepia(1%) saturate(2%) hue-rotate(254deg) brightness(107%) contrast(100%);
     @include max($res-mobile-max) {
@@ -12,6 +13,7 @@
         --dist40: 2.4rem;
         --dist32: 1.6rem;
         --dist24: 1.2rem;
+        --dist20: 1rem;
     }
 }
 
@@ -1088,5 +1090,94 @@ strong{
             width: 100%;
             display: block;
         }
+    }
+}
+
+.infoh{
+    padding: 4rem 0;
+    &-col{
+        @include max(900px){
+            width: 100%;
+            &:nth-child(2){
+                order: -1;
+            }
+            .infoh-img{
+                margin: 0 auto;
+            }
+        }
+    }
+    &-desc{
+        @include flex-col;
+        gap: var(--dist40);
+        justify-content: center;
+        height: 100%;
+    }
+    &-list{
+        @include flex-col;
+    }
+    &-item{
+        @include flex;
+        align-items: center;
+        gap: var(--dist20);
+        --wh: 7.2rem;
+        &:not(:last-child){
+            padding-bottom: var(--dist24);
+            border-bottom: .1rem solid var(--border-1);
+            margin-bottom: var(--dist24);
+        }
+        .ic{
+            width: var(--wh);
+            height: var(--wh);
+            flex-shrink: 0;
+            @include flex;
+            align-items: center;
+            justify-content: center;
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+            }
+        }
+    }
+    &-img{
+        width: calc(100% + 20rem);
+        @include max(1700px){
+            width: calc(100% + 10rem);
+        }
+        @include max(1420px){
+            width: 60rem;
+            max-width: 100%;
+        }
+        .inner{
+            width: 100%;
+            img{
+                width: 100%;
+                display: block;
+            }
+        }
+    }
+    &-gr{
+        @include flex-wr;
+        gap: 1.6rem;
+    }
+}
+
+.bnh{
+    position: relative;
+    padding: 12rem 0;
+    &-col{
+        &:nth-child(1){
+            width: 45%;
+        }
+        &:nth-child(2){
+            width: 55%;
+        }
+    }
+    &-desc{
+        @include flex-col;
+        gap: var(--dist40);
+        justify-content: center;
+        height: 100%;
     }
 }

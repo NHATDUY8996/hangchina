@@ -8,6 +8,105 @@ block vars
 block container
     +bannerHero("Giới thiệu","Chúng tôi cung cấp các giải pháp vận tải uy tín và hiệu quả, đáp ứng trọn vẹn mọi nhu cầu vận chuyển của khách hàng.","bn-2.jpg")
 
+    section.sec-ab-intro 
+        .ab-intro 
+            .container 
+                .ab-intro-wrap 
+                    +headGroup("<span class=\"cl-sec\">BÍCH CHINA LOGISTIC</span> - Giải pháp </br> nhập hàng Trung Quốc toàn diện","head-center")
+                        p.desc.mt-12 Chào mừng bạn đến với Bích China, đơn vị hàng đầu trong lĩnh vực order và vận chuyển hàng hóa từ Trung Quốc về Việt Nam. Với sứ mệnh trở thành cầu nối giao thương uy tín, chúng tôi mang đến cho khách hàng cá nhân và doanh nghiệp giải pháp nhập hàng tối ưu: Nhanh chóng – Tiết kiệm – An toàn.
+            .ab-intro-main.mt-60
+                .ab-intro-ctn 
+                    .ab-intro-in
+                        .ab-intro-grid 
+                            each arr,i in Array(5)
+                                .ab-intro-item(data-aos="zoom-in")
+                                    .img 
+                                        +img(`img-ab-${i+1}.jpg`)
+                .ab-achive(data-aos="fade-up")
+                    .container
+                        .ab-achive-list 
+                            -
+                                var arrays = [
+                                    {
+                                        number: "99,9%",
+                                        text: "Đơn hàng được giao đúng hạn, an toàn và nguyên vẹn",
+                                    },
+                                    {
+                                        number: "10,000+",
+                                        text: "Khách hàng tin tưởng sử dụng dịch vụ mỗi tháng",
+                                    },
+                                    {
+                                        number: "24/7",
+                                        text: "Hỗ trợ tận tâm, xử lý mọi vấn đề nhanh chóng",
+                                    },
+                                    {
+                                        number: "1.000.000+",
+                                        text: "Sản phẩm đã được đặt thành công qua hệ thống",
+                                    },
+                                ];
+                            each arr in arrays 
+                                .ab-achive-item 
+                                    .wrap 
+                                        span.number= arr.number 
+                                        p.txt= arr.text
+    section.sec-core-values 
+        .core-values
+            .container 
+                .core-value-wrap 
+                    .row 
+                        .col.col-md-7.col-lf 
+                            .col-lf-wrap
+                                +headGroup("Sứ mệnh và Tầm Nhìn", "mb-40")
+                                .core-values-content(data-aos="fade-up")
+                                    .core-values-panel
+                                        .icon 
+                                            +img("ic-val-1.png")
+                                        .content-wrap
+                                            h3.tt SỨ MỆNH
+                                            .editor-content 
+                                                p Chúng tôi thực hiện sứ mệnh kết nối thị trường, giúp mọi khách hàng nhập hàng dễ dàng như mua sắm nội địa thông qua:
+                                                ul
+                                                    li Mua hàng nhanh, đúng mẫu – đúng giá: Đảm bảo tính chính xác tuyệt đối cho từng đơn hàng.
+                                                    li Vận chuyển an toàn, đúng tiến độ: Bảo vệ tài sản của khách hàng với quy trình chuyên nghiệp.
+                                                    li Tối ưu lợi nhuận cho khách hàng: Giảm thiểu rủi ro và chi phí trung gian để khách hàng tập trung tối đa vào kinh doanh.
+                                                    li Phát triển bền vững: Chúng tôi phục vụ không chỉ vì đơn hàng, mà vì sự thành công lâu dài của đối tác.
+                                    .core-values-panel
+                                        .icon 
+                                            +img("ic-val-2.png")
+                                        .content-wrap
+                                            h3.tt TẦM NHÌN
+                                            .editor-content 
+                                                p Bích China định hướng trở thành nền tảng công nghệ hàng đầu tại Việt Nam trong lĩnh vực order và vận chuyển xuyên biên giới. chúng tôi không ngừng đầu tư vào hệ thống quản trị và hạ tầng kho bãi để dẫn đầu về tốc độ, sự chuẩn hóa và trải nghiệm khách hàng trong hành trình nhập hàng Trung Quốc.
+                        .col.col-md-5.col-rt
+                            .col-rt-wrap.relative
+                                .surser-inner
+                                    .surser-thumb
+                                        .cir 
+                                            .cir-inner
+                                                span.dot 
+                                                span.dot 
+                                                span.dot 
+                                                span.dot 
+                                        .surser-thumb-img
+                                            .surser-thumb-inner
+                                                .inner 
+                                                    +img("surser-thumb-2.png")
+                                        .surser-thumb-box 
+                                            .box
+                                                .in 
+                                                    .it-decor 
+                                                        +img("heart.png")
+                                                    .txt-wrap
+                                                        p.text.cl-sec.fw-6 99,9%
+                                                        span.txt Độ hài lòng
+                                            .box
+                                                .in 
+                                                    .it-decor 
+                                                        +img("boxess.png")
+                                                    .txt-wrap
+                                                        p.text.cl-sec.fw-6 Chỉ với 1 cú click 
+                                                        span.txt  Đem hàng Trung về
+
     +sectionProcess()
 
     section.sec-surser

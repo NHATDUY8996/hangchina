@@ -1,335 +1,155 @@
 .page-home {
-    .process {
-        padding-top: 8rem;
-        @include max($res-mobile-max) {
-            padding-top: 4rem;
-        }
-    }
-}
-
-.ab-achive {
-    padding: 8.8rem 0 12.5rem;
+  .process {
+    padding-top: 8rem;
     @include max($res-mobile-max) {
-        padding: 4.4rem 0 6rem;
+      padding-top: 4rem;
     }
-
-    &-wrap {
-        @include max($res-mobile-max) {
-            overflow: hidden;
-        }
-    }
-
-    &-content {
-        @include flex-col;
-        row-gap: 1.6rem;
-        @include max($mobile-max) {
-            align-items: center;
-            text-align: center;
-        }
-    }
-
-    &-list {
-        --gap: 3.7rem;
-        display: flex;
-        align-items: center;
-        @include max($res-mobile-max) {
-            --gap: 1.2rem;
-        }
-    }
-
-    &-item {
-        &:not(:last-child) {
-            padding-right: var(--gap);
-            margin-right: var(--gap);
-            border-right: 1px solid #d9d9d9;
-        }
-
-        @include max($mobile-max) {
-            text-align: center;
-            @include flex-col;
-            align-items: center;
-            text-wrap: balance;
-        }
-
-        .numb-count {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            position: relative;
-            @include fz-28;
-            font-weight: bold;
-            color: var(--color-pri);
-            &::after {
-                content: attr(data-unit);
-                display: block;
-                color: inherit;
-            }
-        }
-    }
-
-    .bg-ab {
-        @include min($res-mobile-min) {
-            top: 35%;
-        }
-    }
-
-    .col-lf-wrap {
-        height: 100%;
-        @include flex-col;
-        justify-content: center;
-    }
-
-    .col-rt-wrap {
-        width: 51.2rem;
-        max-width: 100%;
-        margin-left: auto;
-        @include max($res-mobile-max) {
-            margin: 0 auto;
-            transform: translateX(20%);
-        }
-        @include max($mobile-max) {
-            margin-left: auto;
-            transform: translateX(0);
-        }
-    }
-
-    &-img {
-        position: relative;
-        padding-top: calc(625 / 521 * 100%);
-        &.is-inview {
-            @include min($res-mobile-min) {
-                .line-box {
-                    .line {
-                        svg {
-                            animation: drawLine 1.2s ease forwards 1s;
-                        }
-                    }
-                }
-            }
-        }
-        .line-box {
-            position: absolute;
-            z-index: -1;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            transform: translate(-35%, 0);
-            @include max($res-mobile-max) {
-                transform: translate(-35%, 0%);
-            }
-            @include max($res-tablet-md-max) {
-                transform: translate(-20%, 0);
-            }
-            @include max($mobile-max) {
-                transform: translate(0, 0);
-            }
-            .line {
-                position: absolute;
-                z-index: -1;
-                top: -11%;
-                left: 9%;
-                width: 100%;
-                height: 100%;
-                svg {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    @include min($res-mobile-min) {
-                        stroke-dasharray: 1200;
-                        stroke-dashoffset: 1200;
-                    }
-                }
-
-                @keyframes drawLine {
-                    from {
-                        stroke-dasharray: 1200;
-                        stroke-dashoffset: 1200;
-                    }
-                    to {
-                        stroke-dashoffset: 0;
-                    }
-                }
-            }
-
-            .plane {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 15%;
-                transform: rotate(137deg);
-            }
-        }
-        .img {
-            position: absolute;
-            .in {
-                width: 100%;
-                height: 100%;
-            }
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-            &.img-1 {
-                left: 0;
-                bottom: 0;
-                aspect-ratio: 1/1;
-                width: 75%;
-            }
-            &.img-2 {
-                width: 60%;
-                top: 0;
-                right: 0;
-                aspect-ratio: 306/408;
-            }
-        }
-    }
+  }
 }
 
 .our-ser {
-    padding: 11.4rem 0 9.4rem;
-    background-color: #f0f0f0;
-    .head-gr {
-        margin-bottom: 10rem;
+  padding: 11.4rem 0 9.4rem;
+  background-color: #f0f0f0;
+  .head-gr {
+    margin-bottom: 10rem;
+  }
+  &-item {
+    .in {
+      position: relative;
+      @include flex-col;
+      align-items: center;
+      row-gap: 1rem;
+      text-align: center;
+      position: relative;
+      background-color: white;
+      border-radius: var(--rds-8);
+      padding: 2.4rem 1.2rem;
+      @include max($res-mobile-max) {
+        padding: 1.2rem;
+      }
     }
-    &-item {
-        .in {
-            position: relative;
-            @include flex-col;
-            align-items: center;
-            row-gap: 1rem;
-            text-align: center;
-            position: relative;
-            background-color: white;
-            border-radius: var(--rds-8);
-            padding: 2.4rem 1.2rem;
-            @include max($res-mobile-max) {
-                padding: 1.2rem;
-            }
-        }
-        .icon {
-            @include item-shrink(5.6rem);
-            @include max($res-mobile-max) {
-                width: 4.8rem;
-                height: 4.8rem;
-            }
-        }
-        .caret {
-            display: block;
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translate(-50%, 90%);
-            width: 2.5rem;
-        }
-        .pin {
-            display: flex;
-            width: 3.2rem;
-            aspect-ratio: 1/1;
-            border-radius: 100rem;
-            background-color: white;
-            border: 0.4rem solid var(--color-sec);
-            margin: 4rem auto 0;
-            flex-shrink: 0;
-        }
+    .icon {
+      @include item-shrink(5.6rem);
+      @include max($res-mobile-max) {
+        width: 4.8rem;
+        height: 4.8rem;
+      }
     }
+    .caret {
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 90%);
+      width: 2.5rem;
+    }
+    .pin {
+      display: flex;
+      width: 3.2rem;
+      aspect-ratio: 1/1;
+      border-radius: 100rem;
+      background-color: white;
+      border: 0.4rem solid var(--color-sec);
+      margin: 4rem auto 0;
+      flex-shrink: 0;
+    }
+  }
 
-    &-slider {
-        .swiper {
-            margin: 0 calc(-1 * var(--it-pd));
-            padding-bottom: 1rem;
-            &-slide {
-                width: calc(100% / 4);
-                padding: 0 var(--it-pd);
-                @include max($res-tablet-md-max) {
-                    width: calc(100% / 3);
-                }
-                @include max($mobile-max) {
-                    width: 50%;
-                }
-            }
+  &-slider {
+    .swiper {
+      margin: 0 calc(-1 * var(--it-pd));
+      padding-bottom: 1rem;
+      &-slide {
+        width: calc(100% / 4);
+        padding: 0 var(--it-pd);
+        @include max($res-tablet-md-max) {
+          width: calc(100% / 3);
         }
+        @include max($mobile-max) {
+          width: 50%;
+        }
+      }
     }
+  }
 }
 
 .road-ani-block {
-    position: relative;
-    min-height: calc(168 / 1728 * 100vw);
-    background-color: var(--color-pri);
-    margin-top: -2.6rem;
-    @include max($mobile-max) {
-        min-height: 10rem;
-    }
-    &.is-inview {
-        .ani-line {
-            .in {
-                animation: roadRun 20s linear infinite;
-                will-change: background-position;
-            }
-        }
-        .ani-truck {
-            &.truck-1 {
-                .in {
-                    animation: truckMove 8s linear infinite;
-                }
-            }
-            &.truck-2 {
-                opacity: 1;
-                visibility: visible;
-                transition-delay: 4s;
-                .in {
-                    animation: truckMove 8s linear infinite;
-                    animation-delay: 4s;
-                }
-            }
-        }
-    }
+  position: relative;
+  min-height: calc(168 / 1728 * 100vw);
+  background-color: var(--color-pri);
+  margin-top: -2.6rem;
+  @include max($mobile-max) {
+    min-height: 10rem;
+  }
+  &.is-inview {
     .ani-line {
-        @include posi-mid;
-        width: 100%;
-        height: 4px;
-        .in {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url(../assets/images/line-road.png);
-            background-repeat: repeat-x;
-            background-size: cover;
-            background-position: center;
-        }
-        img {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+      .in {
+        animation: roadRun 20s linear infinite;
+        will-change: background-position;
+      }
     }
     .ani-truck {
-        width: 15%;
-        position: absolute;
-        top: 50%;
-        left: -15rem;
-        transform: translate(0, -50%);
-        @include transition(1.6s, ease);
-        @include max($mobile-max) {
-            width: 30%;
-        }
-        &.truck-2 {
-            opacity: 0;
-            visibility: hidden;
-        }
+      &.truck-1 {
         .in {
-            width: 100%;
-            height: 100%;
+          animation: truckMove 8s linear infinite;
         }
-        img {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+      }
+      &.truck-2 {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 4s;
+        .in {
+          animation: truckMove 8s linear infinite;
+          animation-delay: 4s;
         }
+      }
     }
+  }
+  .ani-line {
+    @include posi-mid;
+    width: 100%;
+    height: 4px;
+    .in {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url(../assets/images/line-road.png);
+      background-repeat: repeat-x;
+      background-size: cover;
+      background-position: center;
+    }
+    img {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  .ani-truck {
+    width: 15%;
+    position: absolute;
+    top: 50%;
+    left: -15rem;
+    transform: translate(0, -50%);
+    @include transition(1.6s, ease);
+    @include max($mobile-max) {
+      width: 30%;
+    }
+    &.truck-2 {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .in {
+      width: 100%;
+      height: 100%;
+    }
+    img {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
 }
